@@ -1,0 +1,33 @@
+/* Home page "Build your own kit" (hbk-): one yellow card, the whole of it opens the hamper builder. */
+.hbk{padding:24px 16px;font-family:'Instrument Sans',sans-serif}
+.hbk-card{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:center;max-width:960px;margin:0 auto;padding:28px 32px;border-radius:28px;background:#FFE34F;color:#16151C;text-align:left;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.hbk-card:hover{color:#16151C;transform:translateY(-3px);box-shadow:0 24px 36px -24px rgba(22,21,28,.55)}
+.hbk-card:focus-visible{outline:3px solid #7B5CFF;outline-offset:3px}
+.hbk-text{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0}
+.hbk-kicker{font:500 11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase}
+.hbk-title{font:900 clamp(25px,3.2vw,36px)/1.12 'Unbounded',sans-serif;letter-spacing:-.035em}
+.hbk-line{font-size:14.5px;line-height:1.45}
+.hbk-bar{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:420px;margin-top:6px}
+.hbk-bar::before{content:"";position:absolute;left:0;right:0;top:29px;height:8px;border-radius:99px;background:linear-gradient(90deg,#FF5A4E 0 12.5%,rgba(22,21,28,.14) 12.5%)}
+.hbk-bar>span{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;white-space:nowrap}
+.hbk-bar b{font-size:13px;line-height:16px;font-weight:800}
+.hbk-bar i{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border:2px solid rgba(22,21,28,.28);border-radius:50%;background:#fff;font-size:11px;font-style:normal;font-weight:800;line-height:1}
+.hbk-bar>span:first-child i{border-color:#16151C}
+.hbk-bar small{font-size:11px;line-height:1.2;opacity:.75}
+.hbk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;margin-top:8px;padding:0 28px;border-radius:99px;background:#16151C;color:#fff;font-size:15px;font-weight:800}
+.hbk-slots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hbk-slots>span{display:block;aspect-ratio:1;overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 12px 20px -14px rgba(22,21,28,.6);transition:transform .3s}
+.hbk-card .hbk-slots img{display:block;width:100%;height:100%;max-width:none;margin:0;object-fit:cover}
+.hbk-slots>.hbk-add{display:flex;align-items:center;justify-content:center;border:2.5px dashed #16151C;background:transparent;box-shadow:none;font:500 42px/1 'Instrument Sans',sans-serif}
+.hbk-card:hover .hbk-add{transform:rotate(8deg) scale(1.05)}
+@media (max-width:760px){
+  .hbk{padding:18px 12px}
+  .hbk-card{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px 18px;border-radius:24px}
+  .hbk-card:hover{transform:none}
+  .hbk-slots{order:-1;grid-template-columns:repeat(4,1fr);gap:8px}
+  .hbk-slots>span{border-radius:13px}
+  .hbk-slots>.hbk-add{font-size:28px}
+  .hbk-bar{max-width:none}
+  .hbk-btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){.hbk-card,.hbk-slots>span{transition:none}}

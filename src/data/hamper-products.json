@@ -1,0 +1,37 @@
+[
+ {
+  "id": 990000000000,
+  "title": "The Artisanal Wellness Box",
+  "price": 249900,
+  "image": "/cdn/shop/t/25/assets/habit-gift-box-open.jpg",
+  "url": "/pages/gifting/artisanal-wellness-box/"
+ },
+ {
+  "id": 990000000002,
+  "title": "The Christmas Crunch",
+  "price": 129900,
+  "image": "/cdn/shop/t/25/assets/habit-gift-xmas-mix.jpg",
+  "url": "/pages/gifting/christmas-crunch/"
+ },
+ {
+  "id": 990000000003,
+  "title": "The Keepsake Pair",
+  "price": 159900,
+  "image": "/cdn/shop/t/25/assets/habit-gift-keepsake.jpg",
+  "url": "/pages/gifting/keepsake-pair/"
+ },
+ {
+  "id": 990000000004,
+  "title": "Morning to Night",
+  "price": 148500,
+  "image": "/cdn/shop/t/25/assets/habit-gift-p-ge.jpg",
+  "url": "/pages/gifting/morning-to-night/"
+ },
+ {
+  "id": 990000000005,
+  "title": "Kanji Party Crate",
+  "price": 105600,
+  "image": "/cdn/shop/files/SunlitKanjiBottlewithBeetrootGarnishes.png",
+  "url": "/pages/gifting/kanji-party-crate/"
+ }
+]

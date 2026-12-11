@@ -1,0 +1,4 @@
+/* One cart colour everywhere: the phone cart bar's crimson to orange, on the side cart's bar
+   and the hamper discount bar too. Loaded on every page by tools/build.py. */
+.habit-cart-drawer .habit-cart-shipping__track i,.habit-cart-shipping__track i{background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D)!important}
+.hbx .hbx-meter u,.hbx-meter u{background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D)}

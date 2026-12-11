@@ -1,0 +1,42 @@
+/* Footer sign-up (hfc-): the cards on show, the reward in words, two fields and one gold button. */
+.foot .fz-form:has(.hfc){padding:0;background:none;border:0}
+/* the three coloured cards keep their own dark text on hover: the footer's yellow link hover
+   made it vanish on the yellow one */
+.foot a.fz-ln:not(.fz-box):is(:hover,:focus-visible),.foot a.fz-ln:not(.fz-box):is(:hover,:focus-visible) *{color:var(--f,#16151c)!important;-webkit-text-fill-color:var(--f,#16151c)}
+/* the heading carries the real wordmark, sat on the same baseline as "Club." */
+.foot .hfc-head>span{display:block;white-space:nowrap}
+.foot .hfc-head img{display:inline-block;width:auto;height:.84em;max-width:none;margin:0 .06em 0 0;vertical-align:-.045em}
+.hfc{display:grid;grid-template-columns:170px minmax(0,1fr);grid-template-areas:"cards say" "form form" "done done";gap:16px 18px;align-items:center;padding:22px;border-radius:28px;background:radial-gradient(90% 80% at 15% 0%,#3A3350 0%,#201F2A 70%);border:1px solid rgba(227,199,126,.35);color:#F4EFE6;font-family:'Instrument Sans',sans-serif;text-align:left}
+.hfc-cards{grid-area:cards;position:relative;height:178px}
+.foot .hfc-cards img{position:absolute;width:92px;height:147px;max-width:none;margin:0;border-radius:11px;box-shadow:0 16px 28px -12px rgba(0,0,0,.85);object-fit:cover;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.foot .hfc-cards .hfc-c--reserve{left:6px;top:8px;transform:rotate(-13deg)}
+.foot .hfc-cards .hfc-c--private{left:72px;top:8px;transform:rotate(13deg)}
+.hfc-c--club{position:absolute;left:39px;top:20px;width:92px;height:147px;z-index:1;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.foot .hfc-cards .hfc-c--club img{left:0;top:0}
+.hfc-c--club b{position:absolute;left:7px;right:7px;bottom:7px;padding:3px 5px;border-radius:5px;background:rgba(22,21,28,.72);color:#fff;font:500 9px 'DM Mono',monospace;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hfc-coin{position:absolute;right:6px;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,#FFE9A8,#E0B652);color:#16151C;font:900 13px 'Unbounded',sans-serif;font-style:normal;box-shadow:0 8px 18px -6px rgba(227,199,126,.9);animation:hfc-bob 2.4s ease-in-out infinite}
+.hfc:hover .hfc-c--club,.hfc.is-new .hfc-c--club{transform:translateY(-9px) scale(1.05)}
+.hfc-say{grid-area:say}
+.foot .hfc-say h3{margin:0 0 7px;font:900 20px/1.25 'Unbounded',sans-serif;letter-spacing:-.02em;color:#fff;text-transform:none}
+.hfc-say mark{background:none;color:#FFE34F}
+.foot .hfc-say p{margin:0;font-size:13.5px;line-height:1.45;color:#C9C4D4}
+.hfc-form{grid-area:form;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:8px;margin:0}
+.hfc-form[hidden]{display:none}
+.foot .hfc-form input:not([type=hidden]){width:100%;min-width:0;height:48px;margin:0;padding:0 18px;border:1.5px solid rgba(255,255,255,.22);border-radius:99px;background:rgba(255,255,255,.06);color:#fff;font:500 16px 'Instrument Sans',sans-serif}
+.foot .hfc-form input::placeholder{color:#9C97AB}
+.foot .hfc-form input:focus{border-color:#E3C77E;outline:2px solid rgba(227,199,126,.45)}
+.foot .hfc-form button,.foot .hfc-done{grid-column:1/-1;display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;border:0;border-radius:99px;background:linear-gradient(135deg,#FFE34F,#F2C94C);color:#16151C;font:800 15.5px 'Instrument Sans',sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 26px -12px rgba(255,227,79,.9)}
+.foot .hfc-done{grid-area:done}
+.foot .hfc-done[hidden]{display:none}
+.foot .hfc-form .hfc-err{grid-column:1/-1;margin:0;font-size:12.5px;color:#FF9C92}
+.hfc-err[hidden]{display:none}
+.hfc-form small{grid-column:1/-1;text-align:center;font-size:12px;color:#9C97AB}
+.hfc.is-member .hfc-coin{animation:none}
+@keyframes hfc-bob{50%{transform:translateY(-6px) rotate(8deg)}}
+@media (max-width:520px){
+  .hfc{grid-template-columns:1fr;grid-template-areas:"cards" "say" "form" "done";gap:12px;padding:18px 16px;text-align:center}
+  .hfc-cards{width:170px;justify-self:center}
+  .foot .hfc-say h3{font-size:18px}
+  .hfc-form{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.hfc-coin{animation:none}.hfc-c--club{transition:none}}

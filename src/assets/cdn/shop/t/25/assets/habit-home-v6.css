@@ -1,0 +1,67 @@
+/* Home v6: range cards, bestsellers in the product window, and the owner's promo banner. */
+.hv6-best{scroll-margin-top:84px}
+.hv6-best__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+
+.hv6-promo{max-width:1180px;margin:48px auto 0;padding:0 32px}
+.hv6-promo__card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);background:#fff;border:1px solid #E5DED2;border-radius:24px;overflow:hidden}
+.hv6-promo__card[hidden]{display:none}
+.hv6-promo__pics{display:flex;gap:2px;position:relative;min-height:440px;background:var(--c)}
+.hv6-promo__pics img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.hv6-promo__pics img:not(:only-child){position:static;height:auto}
+.hv6-promo__say{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:44px;border-left:8px solid var(--c);color:#16151C}
+.hv2 .hv6-promo__say p{margin:0}
+.hv2 .hv6-promo__tag{font:500 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:#6A6673}
+.hv2 .hv6-promo__say h2{font-size:clamp(23px,3vw,38px);line-height:1.1;margin:0}
+.hv6-promo__say .hv2-price span{font-size:13px;color:#6A6673}
+.hv6-promo__go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+.hv6-promo__go .hv2-btn{width:auto;min-width:170px;display:inline-flex;align-items:center;justify-content:center;margin:0}
+.hv2 .hv6-promo__more{font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+
+/* daily four: buy one on its own, or open its page */
+.hv2-day.hv5-four li{align-content:start}
+.hv2-day .hv6-own{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin-top:auto}
+.hv2 .hv2-day .hv6-own .hv2-btn{width:100%;min-height:42px;padding:0 8px;border-radius:999px;font-size:13.5px}
+.hv2 .hv2-day .hv6-own .hv6-own__view{display:flex;align-items:center;justify-content:center;min-height:36px;font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:4px}
+.hv6-own .habit-inline-cart,.hv6-own .habit-inline-quantity:not([hidden]){width:100%;min-height:42px;border-radius:999px}
+.hv2-day b a{color:inherit}
+@media (min-width:990px){.hv2-day.hv5-four li{grid-template-rows:auto auto 1fr}}
+
+@media (max-width:989px){
+  /* the opening picture fills the first screen with nothing written over it; headline and
+     button sit in a band underneath, and search and trending arrive on scroll */
+  .hv5-banner{display:flex;flex-direction:column;height:auto;background:#10163A}
+  .hv5-banner>img{height:clamp(320px,calc(100svh - 342px),133.4vw);object-position:50% 25%}
+  .hv5-banner>div{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:84px;padding:12px 14px 12px 16px;background:#10163A}
+  .hv2 .hv5-banner p{display:none}
+  .hv2 .hv5-banner h1{max-width:7.4em;margin:0;font-size:clamp(18px,5.4vw,24px);line-height:1.2}
+  .hv2 .hv5-banner .hv5-shop{flex:none;margin:0;padding:0 20px;gap:8px}
+
+  /* three ways to start: the live colour cards, all three on one screen width */
+  .habit-lines-section.sec{padding:30px 12px 0}
+  .habit-lines-section .sec-h{margin-bottom:12px}
+  .habit-lines-section .sec-h h2{font-size:22px}
+  .habit-lines-section .mlines{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .habit-lines-section .mline{gap:5px;padding:5px 5px 10px;border-radius:16px}
+  .habit-lines-section .ml-ph{aspect-ratio:4/5;border-radius:12px}
+  .habit-lines-section .mline[href$="earth-infused"] img{object-position:82% 60%}
+  .habit-lines-section .mline[href$="thanda-club"] img{object-position:55% 50%}
+  .habit-lines-section .mlines .k{display:none}
+  .habit-lines-section .mline .ml-t,.habit-lines-section .mline .ml-go{padding-inline:4px}
+  .habit-lines-section .ml-t{flex:1;align-items:flex-start;margin-top:2px}
+  .habit-lines-section .ml-t b{font-size:12px;line-height:1.25}
+  .habit-lines-section .ml-go{font-size:11.5px}
+
+  .hv6-best.sec{padding:34px 12px 0}
+  .hv6-best .sec-h{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;padding:0 4px}
+  .hv6-best .sec-h h2{font-size:22px}
+  .hv6-best .sec-h .mlink{font-size:12.5px;white-space:nowrap}
+  .hv6-best .hpc-note{font-size:10.5px;margin-bottom:6px}
+  .hv6-best__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+
+  .hv6-promo{margin-top:30px;padding:0 12px}
+  .hv6-promo__card{grid-template-columns:minmax(0,1fr);border-radius:18px}
+  .hv6-promo__pics{min-height:0;aspect-ratio:7/5}
+  .hv6-promo__say{gap:8px;padding:16px 16px 18px;border-left:0;border-top:6px solid var(--c)}
+  .hv6-promo__go{margin-top:4px}
+  .hv6-promo__go .hv2-btn{flex:1 1 100%}
+}

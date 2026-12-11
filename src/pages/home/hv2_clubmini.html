@@ -1,0 +1,27 @@
+<div id="shopify-section-hv2-hv2_clubmini" class="shopify-section hv2">
+  <link href="/cdn/shop/t/25/assets/habit-clubmini.css" rel="stylesheet" type="text/css" />
+  <section class="hcm" id="hv3-mint" data-club-mini aria-labelledby="hcmTitle">
+    <div class="hcm-card">
+      <div class="hcm-deck" aria-hidden="true">
+        <img class="hcm-l" src="/cdn/shop/t/25/assets/habit-card-private-s.jpg" alt="" loading="lazy">
+        <img class="hcm-r" src="/cdn/shop/t/25/assets/habit-card-reserve-s.jpg" alt="" loading="lazy">
+        <span class="hcm-front"><img src="/cdn/shop/t/25/assets/habit-card-club-s.jpg" alt="" loading="lazy"><b data-hcm-name>Your name</b></span>
+      </div>
+      <div class="hcm-body">
+        <p class="hcm-kicker"><img src="/cdn/shop/t/25/assets/habit-wm-ivory.svg" alt="HABIT" width="62" height="16"><b>Club</b></p>
+        <h2 id="hcmTitle">Your free card is waiting.</h2>
+        <p class="hcm-perk">Get <strong>10% off</strong> your first order, plus a birthday cup on us.</p>
+        <form action="/pages/club/" method="get" class="hcm-form">
+          <input type="text" name="name" maxlength="14" autocomplete="given-name" placeholder="Your first name" aria-label="Your first name" data-hcm-input>
+          <button type="submit">Get my card →</button>
+        </form>
+        <p class="hcm-fine">Free, no password. <a href="/pages/club">What the cards unlock</a></p>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelector("[data-hcm-input]").addEventListener("input", function () {
+      document.querySelector("[data-hcm-name]").textContent = this.value.trim() || "Your name";
+    });
+  </script>
+</div>

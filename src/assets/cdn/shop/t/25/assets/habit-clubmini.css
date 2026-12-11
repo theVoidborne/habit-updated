@@ -1,0 +1,38 @@
+/* Home page Club block (hcm-): one picture, one line, one field, one button. */
+.hcm{padding:24px 16px;font-family:'Instrument Sans',sans-serif}
+.hcm-card{display:grid;grid-template-columns:260px 1fr;gap:26px;align-items:center;max-width:880px;margin:0 auto;padding:28px 34px;border-radius:28px;background:radial-gradient(80% 120% at 0% 0%,#3C3452 0%,#201E2A 48%,#16151C 100%);color:#F4EFE6;text-align:left;overflow:hidden}
+.hcm-deck{position:relative;height:220px}
+.hcm .hcm-deck img{display:block;width:128px;height:202px;max-width:none;margin:0;border-radius:13px;object-fit:cover}
+.hcm .hcm-deck>img,.hcm .hcm-front{position:absolute;top:9px;left:50%;margin-left:-64px;transition:transform .35s}
+.hcm-deck>img{box-shadow:0 12px 22px -12px #000;filter:brightness(.82)}
+.hcm-deck .hcm-l{transform:translateX(-54px) rotate(-11deg)}
+.hcm-deck .hcm-r{transform:translateX(54px) rotate(11deg)}
+.hcm-card:focus-within .hcm-l,.hcm-card:hover .hcm-l{transform:translateX(-66px) rotate(-15deg)}
+.hcm-card:focus-within .hcm-r,.hcm-card:hover .hcm-r{transform:translateX(66px) rotate(15deg)}
+.hcm-front{border-radius:13px;box-shadow:0 18px 30px -12px #000}
+.hcm-front b{position:absolute;left:8px;right:8px;bottom:9px;overflow:hidden;padding:4px 7px;border-radius:99px;background:rgba(22,21,28,.78);color:#fff;font:500 10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-overflow:ellipsis}
+.hcm .hcm-kicker{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.hcm .hcm-kicker img{width:62px;height:auto;margin:0}
+.hcm-kicker b{font:500 11px 'DM Mono',monospace;letter-spacing:.3em;text-transform:uppercase;color:#E3C77E}
+.hcm .hcm-body h2{margin:0 0 7px;font:900 clamp(21px,2.4vw,28px)/1.2 'Unbounded',sans-serif;letter-spacing:-.02em;color:#fff;text-transform:none}
+.hcm .hcm-perk{margin:0 0 16px;font-size:15px;line-height:1.45;color:#CBC6D6}
+.hcm-perk strong{color:#FFE34F}
+.hcm .hcm-form{display:flex;gap:8px;margin:0}
+.hcm .hcm-form input{flex:1;min-width:0;height:50px;margin:0;padding:0 18px;border:1px solid rgba(255,255,255,.28);border-radius:99px;background:rgba(255,255,255,.07);color:#fff;font:600 16px 'Instrument Sans',sans-serif}
+.hcm .hcm-form input::placeholder{color:#A8A3B5}
+.hcm .hcm-form button{flex:none;height:50px;margin:0;padding:0 24px;border:0;border-radius:99px;background:#FFE34F;color:#16151C;font:800 15px 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 12px 26px -14px #FFE34F}
+.hcm .hcm-fine{margin:10px 0 0;font-size:12.5px;color:#9F9AAD}
+.hcm .hcm-fine a{color:#E3C77E;text-decoration:underline}
+.hcm :is(input,button,a):focus-visible{outline:3px solid #7B5CFF;outline-offset:2px}
+@media (max-width:760px){
+  .hcm{padding:18px 12px}
+  .hcm-card{grid-template-columns:1fr;gap:8px;padding:18px 18px 20px;border-radius:24px;text-align:center}
+  .hcm-deck{height:152px}
+  .hcm .hcm-deck img{width:88px;height:138px}
+  .hcm .hcm-deck>img,.hcm .hcm-front{margin-left:-44px;top:7px}
+  .hcm-front b{font-size:8px;bottom:6px;left:5px;right:5px}
+  .hcm .hcm-kicker{justify-content:center}
+  .hcm .hcm-form{flex-direction:column}
+  .hcm .hcm-form input{flex:none;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){.hcm-deck>img{transition:none}}

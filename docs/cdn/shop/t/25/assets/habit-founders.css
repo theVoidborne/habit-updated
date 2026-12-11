@@ -1,0 +1,27 @@
+/* Meet the founders (hfd-): two faces on the left, why we started on the right. */
+.hfd{padding:24px 16px;font-family:'Instrument Sans',sans-serif;color:#16151C}
+.hfd-card{display:grid;grid-template-columns:1fr 1fr;max-width:880px;margin:0 auto;border:1px solid #E4DDD0;border-radius:28px;overflow:hidden;background:#FCFAF6;text-align:left}
+.hfd-who{padding:28px}
+.hfd .hfd-kicker{margin:0 0 10px;font:500 11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#7B5CFF}
+.hfd .hfd-who h2{margin:0 0 20px;font:900 clamp(20px,2.2vw,25px)/1.22 'Unbounded',sans-serif;letter-spacing:-.02em;color:#16151C;text-transform:none}
+.hfd h2 em{font-style:normal;color:#FF5A4E}
+.hfd .hfd-people{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.hfd .hfd-people li{display:grid;grid-template-columns:60px 1fr;gap:15px;align-items:center;margin:0;padding:0}
+.hfd .hfd-people img,.hfd .hfd-people i{display:flex;align-items:center;justify-content:center;width:56px;height:56px;max-width:none;margin:0 0 0 2px;border-radius:50%;object-fit:cover;object-position:50% 12%;box-shadow:0 0 0 2px #FCFAF6,0 0 0 4px #E3C77E}
+.hfd .hfd-people i{background:#16151C;color:#F4DC9C;font:400 32px/1 'Allura',cursive;font-style:normal}
+.hfd .hfd-people p{margin:0}
+.hfd .hfd-people b{display:block;font-size:15px}
+.hfd .hfd-people span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:#5C5966}
+.hfd-why{display:flex;flex-direction:column;justify-content:center;padding:28px;background:#16151C;color:#F4EFE6}
+.hfd .hfd-why h3{margin:0 0 10px;font:900 17px 'Unbounded',sans-serif;color:#E3C77E;text-transform:none}
+.hfd .hfd-why p{margin:0 0 11px;font-size:14px;line-height:1.5;color:#D6D2DE}
+.hfd .hfd-why blockquote{margin:2px 0 13px;padding:2px 0 2px 13px;border:0;border-left:3px solid #FF5A4E;font-size:15px;font-weight:700;font-style:normal;line-height:1.42;color:#fff}
+.hfd .hfd-why a{align-self:flex-start;display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border:1.5px solid rgba(244,239,230,.5);border-radius:99px;color:#F4EFE6;font-size:13.5px;font-weight:700;text-decoration:none}
+.hfd .hfd-why a:hover{background:#F4EFE6;color:#16151C}
+.hfd a:focus-visible{outline:3px solid #7B5CFF;outline-offset:2px}
+@media (max-width:760px){
+  .hfd{padding:18px 12px}
+  .hfd-card{grid-template-columns:1fr;border-radius:24px}
+  .hfd-who{padding:22px 20px}
+  .hfd-why{padding:20px 20px 22px}
+}

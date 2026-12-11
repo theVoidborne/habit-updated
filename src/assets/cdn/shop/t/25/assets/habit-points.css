@@ -1,0 +1,24 @@
+/* Points outside the Club page: badge, home strip, product cards, cart drawer, toast. */
+[data-tab-club]{position:relative}
+.hv2 .hv4-tabs>[data-tab-club] .hp-badge,.hp-badge{position:absolute;top:2px;left:50%;margin-left:6px;font-style:normal;font:800 10px/1 'Instrument Sans',sans-serif;background:#E3BD72;color:#16130C;border-radius:99px;padding:3px 6px;white-space:nowrap;width:auto;height:auto}
+
+.hp-strip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;align-items:center;max-width:620px;margin:8px 12px 2px;background:#16151C;color:#F4EFE6;border-radius:16px;padding:11px 12px 12px 15px}
+.hv2 .hp-strip[hidden]{display:none!important}
+.hp-strip a{display:block;min-width:0}
+.hp-strip b{display:block;font-size:14px}
+.hp-strip span{display:block;font-size:12px;color:#DDB668;margin-top:2px}
+.hp-strip i{display:block;height:4px;border-radius:99px;background:rgba(244,239,230,.16);margin-top:8px;overflow:hidden}
+.hp-strip i em{display:block;height:100%;background:#DDB668;border-radius:99px;transition:width .6s}
+.hv2 .hp-strip button{min-height:40px;border:0;border-radius:99px;background:linear-gradient(180deg,#EBCB86,#D2A653);color:#16130C;font:700 12.5px 'Instrument Sans',sans-serif;padding:0 14px;cursor:pointer}
+.hv2 .hp-strip button:disabled{background:rgba(221,182,104,.16);color:#DDB668;cursor:default}
+@media (min-width:640px){.hp-strip{margin:10px auto 4px}}
+
+.hv2 .hp-earn{font-size:11.5px;font-weight:600;color:#8A6A24;margin:-2px 0 8px}
+.hp-drawer{display:block;background:#F6EAD0;color:#3E2F0E!important;border-radius:10px;padding:9px 12px;margin-bottom:10px;font:700 12.5px/1.4 'Instrument Sans',sans-serif;text-decoration:none;text-align:center}
+[data-hp-have]:not(:empty){margin-left:auto;font:700 11.5px 'Instrument Sans',sans-serif;color:#8A6A24;white-space:nowrap;padding:0 6px}
+
+.hp-toast{position:fixed;left:50%;top:82px;z-index:200;width:max-content;max-width:calc(100% - 32px);transform:translate(-50%,-14px);opacity:0;pointer-events:none;background:#16151C;color:#F4EFE6;border:1px solid #DDB668;border-radius:16px;padding:12px 20px;text-align:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.7);transition:opacity .25s,transform .3s cubic-bezier(.2,.9,.3,1.3);font-family:'Instrument Sans',sans-serif}
+.hp-toast.is-on{opacity:1;transform:translate(-50%,0)}
+.hp-toast b{display:block;font-size:15.5px;color:#EBCB86}
+.hp-toast span{display:block;font-size:12.5px;margin-top:3px}
+@media (prefers-reduced-motion:reduce){.hp-toast,.hp-strip i em{transition:none}}

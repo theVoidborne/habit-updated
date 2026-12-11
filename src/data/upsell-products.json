@@ -1,0 +1,52 @@
+[
+ {
+  "id": 990000000201,
+  "title": "Golden Elixir",
+  "price": 31400,
+  "compare": 42900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-ge.jpg",
+  "url": "/products/golden-elixir-jar-50g",
+  "need": 1,
+  "max": 3
+ },
+ {
+  "id": 990000000202,
+  "title": "Hibiscus",
+  "price": 33900,
+  "compare": 42900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-hib.jpg",
+  "url": "/products/hibiscus-infusion-25-sachets",
+  "need": 1,
+  "max": 3
+ },
+ {
+  "id": 990000000203,
+  "title": "Kanji, 6 bottles",
+  "price": 30600,
+  "compare": 48000,
+  "image": "/cdn/shop/t/25/assets/habit-menu-kanji.jpg",
+  "url": "/products/thanda-club-kanji-210ml",
+  "need": 1,
+  "max": 3
+ },
+ {
+  "id": 990000000204,
+  "title": "Golden Latte",
+  "price": 67900,
+  "compare": 89900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-latte.jpg",
+  "url": "/products/golden-latte-jar-90g",
+  "need": 1,
+  "max": 3
+ },
+ {
+  "id": 990000000205,
+  "title": "Choco Bliss",
+  "price": 59800,
+  "compare": 79900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-choco.jpg",
+  "url": "/products/habit-choco-bliss-15-sachets",
+  "need": 1,
+  "max": 3
+ }
+]

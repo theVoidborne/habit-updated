@@ -1,0 +1,61 @@
+[
+ {
+  "id": 990000000102,
+  "title": "Kanji, 1 bottle",
+  "price": 6000,
+  "compare": 8000,
+  "image": "/cdn/shop/t/25/assets/habit-menu-kanji.jpg",
+  "url": "/products/thanda-club-kanji-210ml",
+  "need": 49900
+ },
+ {
+  "id": 990000000101,
+  "title": "Trial pack, 3 teas",
+  "price": 100,
+  "compare": 4500,
+  "image": "/cdn/shop/t/25/assets/habit-rcp-elixir.jpg",
+  "url": "/pages/kits/colour-cups/",
+  "need": 80000
+ },
+ {
+  "id": 990000000103,
+  "title": "Blue Rose jar, 20 g",
+  "price": 0,
+  "compare": 35900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-rose.jpg",
+  "url": "/products/blue-rose-infusion-jar-20g",
+  "need": 100000
+ },
+ {
+  "id": 990000000104,
+  "title": "Brew Taster, 12 tea bags",
+  "price": 0,
+  "compare": 19900,
+  "image": "/cdn/shop/t/25/assets/habit-rcp-hib.jpg",
+  "url": "/pages/kits/colour-cups/",
+  "need": 89900,
+  "code": "FIRSTHABIT",
+  "kit": null
+ },
+ {
+  "id": 990000000105,
+  "title": "Winter extra, 2 sachets",
+  "price": 0,
+  "compare": 3000,
+  "image": "/cdn/shop/t/25/assets/habit-rcp-breathe.jpg",
+  "url": "/pages/kits/winter-throat/",
+  "need": 0,
+  "code": "WINTERTHROAT",
+  "kit": "winter-throat"
+ },
+ {
+  "id": 990000000106,
+  "title": "Golden Elixir pouch, with points",
+  "price": 0,
+  "compare": 36900,
+  "image": "/cdn/shop/t/25/assets/habit-menu-ge.jpg",
+  "url": "/products/golden-elixir-jar-50g",
+  "need": 0,
+  "code": "HABITPOINTSGE"
+ }
+]

@@ -1,0 +1,8 @@
+.DS_Store
+.tmp/
+__pycache__/
+site/
+theme/
+review-screenshots/
+shopify changes inspiration SS/
+.claude/

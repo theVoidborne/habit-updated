@@ -1,0 +1,222 @@
+/* The side cart (hcl-): reward bar, tight item rows, bill, checkout deals, coupons, Club, pinned checkout. */
+
+/* noise that said the same thing twice */
+.hcl .habit-cart-mix,.hcl .habit-cart-offer,.hcl .habit-cart-savings,.hcl .habit-cart-total-saving,.hcl .hp-drawer,.hcl .habit-cart-subscription,.hcl .habit-cart-drawer__subtotal,.hcl .habit-cart-tax,.hcl .hcp-track{display:none!important}
+
+/* ---------- tiered reward bar ---------- */
+.hcl-tiers{font-family:'Instrument Sans',sans-serif;color:#16151C;text-align:left}
+.hcl-tiers[hidden]{display:none}
+#HabitCartDrawer .hcl-tiers p{margin:0 0 7px;font-size:13px;line-height:1.35}
+.hcl-tiers p b{color:#C8283F}
+.hcl-bar{position:relative}
+.hcl-bar>i{position:absolute;left:0;right:0;top:7px;height:8px;border-radius:9px;background:#E2DACB;overflow:hidden}
+.hcl-bar>i u{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#FF8A3D,#FF5A4E 50%,#E0307A);transition:width .6s cubic-bezier(.3,1.2,.4,1)}
+#HabitCartDrawer .hcl-bar ol{position:relative;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:0;padding:0}
+.hcl-bar li{display:flex;flex-direction:column;align-items:center;min-width:0;margin:0;text-align:center}
+.hcl-bar li span{display:flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#fff;border:2px solid #E2DACB;font-size:11px;font-weight:800;line-height:1}
+.hcl-bar li.is-on span{border-color:#fff;background:linear-gradient(135deg,#FF8A3D,#E0307A);color:#fff}
+.hcl-bar li.is-next span{border-color:#FF5A4E;box-shadow:0 0 0 3px rgba(255,90,78,.22)}
+.hcl-bar li b{margin-top:3px;font-size:10px;line-height:1.2;white-space:nowrap;letter-spacing:-.01em}
+.hcl-bar li small{font-size:9px;line-height:1.2;color:#6A6673;white-space:nowrap}
+.hcl-bar li.is-on b,.hcl-bar li.is-next b{color:#C8283F}
+
+/* timer pill beside the close button */
+#HabitCartDrawer .hcl-timer{display:flex;align-items:center;gap:5px;margin:0 8px 0 auto;min-height:30px;padding:0 10px;border:0;border-radius:99px;background:#16151C;color:#FFE34F;font:700 12.5px 'Instrument Sans',sans-serif;font-variant-numeric:tabular-nums;cursor:pointer}
+#HabitCartDrawer .hcl-timer[hidden]{display:none}
+.hcl-timer i{font-style:normal}
+#HabitCartDrawer .hcl-timer.is-closed{background:#E2DACB;color:#6A6673}
+
+/* ---------- reading order ---------- */
+#HabitCartDrawer.hcl .hcl-save{order:0}
+#HabitCartDrawer.hcl [data-habit-cart-items]{order:1}
+#HabitCartDrawer.hcl .hcp-bill{order:2}
+#HabitCartDrawer.hcl .hcp-extras{order:4;flex:none}
+#HabitCartDrawer.hcl .habit-cart-drawer__empty{order:5}
+
+/* subscribe nudge */
+#HabitCartDrawer .hcl-save{flex:none;display:flex;align-items:center;gap:9px;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFEF8F;color:#16151C;font-size:13px;line-height:1.35}
+#HabitCartDrawer .hcl-save[hidden]{display:none}
+.hcl-save i{flex:0 0 24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:#16151C;color:#FFE34F;font-style:normal;font-weight:700}
+.hcl-save b{font-weight:800;font-size:14px}
+#HabitCartDrawer .hcl-save.is-done{background:#E4F6EA}
+.hcl-save.is-done i{background:#1F9D57;color:#fff}
+
+/* ---------- item rows: two slim lines. Name and price on top, counter and subscribe underneath ---------- */
+#HabitCartDrawer.hcl article.habit-cart-line{display:grid!important;grid-template-columns:44px minmax(0,1fr) auto!important;grid-template-areas:"img info price" "img info sub" "every every every"!important;grid-template-rows:auto auto auto!important;gap:2px 9px!important;align-items:start!important;margin:0 0 5px!important;padding:7px 9px 7px 7px!important;min-height:0!important;border-radius:13px}
+#HabitCartDrawer.hcl .habit-cart-line>img{grid-area:img;align-self:center;width:44px!important;height:44px!important;margin:0!important;border-radius:9px;object-fit:cover}
+#HabitCartDrawer.hcl .habit-cart-line__info{grid-area:info;grid-row:1/3;align-self:center;display:flex;flex-flow:row wrap;align-content:center;align-items:center;gap:4px 7px;min-width:0;margin:0}
+#HabitCartDrawer.hcl .habit-cart-line__title{flex:0 0 100%;font-size:13.5px!important;line-height:1.25!important;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#HabitCartDrawer.hcl .habit-cart-line__controls{order:1;flex:none;display:flex;align-items:center;gap:6px;margin:0!important}
+#HabitCartDrawer.hcl .habit-cart-line__variant{order:2;flex:1 1 0;min-width:0;font-size:10.5px!important;line-height:1.3;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#HabitCartDrawer.hcl .habit-cart-qty{display:grid;grid-template-columns:27px 22px 27px;align-items:center;width:auto!important;height:27px!important;min-height:0!important;padding:0!important}
+#HabitCartDrawer.hcl .habit-cart-qty button{width:100%!important;min-width:0!important;height:24px!important;min-height:0!important;padding:0!important;font-size:15px!important;line-height:1}
+#HabitCartDrawer.hcl .habit-cart-qty button:disabled{font-size:13px!important}
+/* the minus takes a line out at one, so the dustbin only stays where there is no counter (free gifts) */
+#HabitCartDrawer.hcl .habit-cart-qty~.habit-cart-remove{display:none}
+#HabitCartDrawer.hcl .habit-cart-remove{width:27px!important;min-width:0!important;height:27px!important;min-height:0!important;padding:0!important;background-size:13px!important}
+#HabitCartDrawer.hcl .habit-cart-remove svg{width:13px;height:13px}
+#HabitCartDrawer.hcl .habit-cart-qty~.habit-cart-remove:is([data-habit-cart-line^="990000000104"],[data-habit-cart-line^="990000000105"],[data-habit-cart-line^="990000000106"]){display:block}
+#HabitCartDrawer.hcl .habit-cart-line__prices{grid-area:price;justify-self:end;display:flex!important;flex-direction:row-reverse;align-items:baseline;gap:5px;margin:0;white-space:nowrap}
+#HabitCartDrawer.hcl .habit-cart-line__prices b{font-size:13.5px!important;margin:0}
+#HabitCartDrawer.hcl .habit-cart-line__prices s{font-size:11px!important;margin:0}
+#HabitCartDrawer .hcl-line-sub{grid-area:sub;justify-self:end;align-self:end;display:flex;align-items:center;gap:6px;min-height:28px;margin-top:3px;padding:1px 4px 1px 9px;border:1.5px solid #D9CFFF;border-radius:99px;background:#F4F1FF;color:#16151C;text-align:right;font-family:'Instrument Sans',sans-serif;cursor:pointer}
+.hcl-line-sub span{display:flex;flex-direction:column;line-height:1.05}
+.hcl-line-sub b{font-size:10px;font-weight:700}
+.hcl-line-sub small{font-size:9.5px;font-weight:700;color:#5B3FE0;white-space:nowrap}
+.hcl-line-sub i{flex:0 0 30px;height:18px;padding:2px;border-radius:99px;background:#BFB7DA;transition:background .2s}
+.hcl-line-sub u{display:block;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+#HabitCartDrawer .hcl-line-sub[aria-checked=true]{border-color:#7B5CFF}
+.hcl-line-sub[aria-checked=true] i{background:#7B5CFF}
+.hcl-line-sub[aria-checked=true] u{transform:translateX(12px)}
+.hcl-line-every{grid-area:every;display:flex;align-items:center;gap:5px;margin-top:6px;padding-top:7px;border-top:1px dashed #D9CFFF}
+.hcl-line-every span{font-size:11.5px;color:#55506A;margin-right:2px}
+#HabitCartDrawer .hcl-line-every button{flex:1;min-height:30px;padding:0 4px;border:1.5px solid #D9CFFF;border-radius:99px;background:#fff;color:#16151C;font:700 12px 'Instrument Sans',sans-serif;cursor:pointer}
+#HabitCartDrawer .hcl-line-every button[aria-pressed=true]{background:#7B5CFF;border-color:#7B5CFF;color:#fff}
+
+/* ---------- the bill ---------- */
+#HabitCartDrawer.hcl .hcp-bill{flex:none;margin:4px 0 0;padding:11px 14px;background:#fff;border:1.5px solid #16151C;border-radius:16px;color:#16151C}
+#HabitCartDrawer.hcl .hcp-bill div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 0;margin:0;border:0}
+#HabitCartDrawer.hcl .hcp-bill dt{margin:0;font-size:13px;color:#4A4753}
+#HabitCartDrawer.hcl .hcp-bill dd{margin:0;font-size:13px;font-weight:600}
+#HabitCartDrawer.hcl .hcp-bill .is-save dt,#HabitCartDrawer.hcl .hcp-bill .is-save dd{color:#157F42;font-weight:700}
+#HabitCartDrawer.hcl .hcp-bill dd em{font-style:normal;font-weight:800;color:#157F42;background:#E4F6EA;border-radius:6px;padding:2px 8px;text-transform:uppercase;font-size:11.5px}
+#HabitCartDrawer.hcl .hcp-bill .is-pay{margin-top:6px;padding-top:8px;border-top:1.5px dashed #D8D0C2}
+#HabitCartDrawer.hcl .hcp-bill .is-pay dt{font-size:15px;font-weight:700;color:#16151C}
+#HabitCartDrawer.hcl .hcp-bill .is-pay dd{font:900 21px 'Unbounded',sans-serif;letter-spacing:-.03em}
+#HabitCartDrawer.hcl .hcp-bill p{display:none}
+
+#HabitCartDrawer.hcl .hcp-extras{display:flex;flex-direction:column;gap:10px;margin:10px 0 0;padding:0 0 12px;background:none}
+#HabitCartDrawer.hcl .hcp-extras>*{margin:0;flex:none}
+#HabitCartDrawer.hcl .hcp-extras>.hcp-deals{order:1}
+#HabitCartDrawer.hcl .hcp-extras>.hcl-coupon{order:2}
+#HabitCartDrawer.hcl .hcp-extras>.hcp-offers{order:3}
+#HabitCartDrawer.hcl .hcp-extras>.hcc{order:4}
+#HabitCartDrawer.hcl .hcp-extras>.hcl-mix{order:5}
+
+/* ---------- checkout-only deals ---------- */
+#HabitCartDrawer.hcl .hcp-deals{padding:0;background:#16151C;border-radius:18px;overflow:hidden}
+#HabitCartDrawer.hcl .hcp-deals[hidden]{display:none}
+#HabitCartDrawer.hcl .hcp-deals h3{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:11px 12px 9px;text-transform:none;letter-spacing:0}
+.hcp-deals h3 span{display:flex;flex-direction:column}
+.hcp-deals h3 b{font:900 14px 'Unbounded',sans-serif;color:#fff;letter-spacing:-.02em}
+.hcp-deals h3 small{font:500 11.5px 'Instrument Sans',sans-serif;color:#BDB8C8;margin-top:2px}
+.hcl-clock{font:800 13px 'Instrument Sans',sans-serif;font-style:normal;font-variant-numeric:tabular-nums;background:#FFE34F;color:#16151C;border-radius:99px;padding:6px 11px;white-space:nowrap}
+.hcl-hurry .hcl-clock{background:#FF5A4E;color:#fff;animation:hcl-beat 1s infinite}
+.hcl-expired .hcl-clock{background:#3A3844;color:#BDB8C8}
+#HabitCartDrawer.hcl .hcp-deals ul{display:grid;gap:6px;margin:0;padding:0 8px 8px}
+#HabitCartDrawer.hcl .hcp-deal{position:relative;margin:0;padding:8px;border-radius:13px;background:#fff;border:0;box-shadow:none}
+#HabitCartDrawer.hcl .hcp-deal img{width:52px;height:52px}
+#HabitCartDrawer.hcl .hcp-deal div small{display:none}
+.hcl-pct{font-style:normal;font-weight:800;font-size:10.5px;background:#FFE34F;border-radius:99px;padding:2px 7px;margin-left:5px;white-space:nowrap}
+#HabitCartDrawer.hcl .hcp-deal.is-locked{background:#F1EDE5}
+#HabitCartDrawer.hcl .hcp-deal.is-locked img{filter:grayscale(1) brightness(.75)}
+#HabitCartDrawer.hcl .hcp-deal.is-locked::before,#HabitCartDrawer.hcl .hcp-expired .hcp-deal:not(.is-in)::before{content:"🔒";position:absolute;left:22px;top:21px;z-index:1;font-size:19px;line-height:24px}
+#HabitCartDrawer.hcl .hcp-deal.is-locked>button{display:none}
+#HabitCartDrawer.hcl .hcp-deal.is-locked{padding:6px 10px 15px 7px}
+#HabitCartDrawer.hcl .hcp-deal.is-locked img{width:46px;height:46px}
+#HabitCartDrawer.hcl .hcp-deal.is-locked::before{left:19px;top:17px}
+#HabitCartDrawer.hcl .hcp-deal.is-locked .hcp-deal__lock{grid-column:3;grid-row:1;display:flex;justify-content:flex-end;padding:0}
+#HabitCartDrawer.hcl .hcp-deal__lock em{font-weight:800;font-size:11.5px;color:#B8243C;background:#fff;border-radius:99px;padding:5px 10px;box-shadow:0 1px 4px rgba(22,21,28,.1)}
+#HabitCartDrawer.hcl .hcp-deal__lock i{position:absolute;left:9px;right:9px;bottom:6px;height:5px;border-radius:99px;background:#E0D8CB;overflow:visible}
+#HabitCartDrawer.hcl .hcp-deal__lock u{position:relative;display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#FF4F9A,#FF8A3D,#F0342B);box-shadow:0 0 8px rgba(255,90,78,.55);transition:width .5s ease}
+#HabitCartDrawer.hcl .hcp-deal__lock u::after{content:"";position:absolute;right:-5px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:#fff;border:2px solid #F0342B;box-sizing:border-box}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in){background:#D9D5CE;opacity:.8}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in) img{filter:grayscale(1) brightness(.6)}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in)::before{content:"🔒";position:absolute;left:22px;top:21px;z-index:1;font-size:19px;line-height:24px}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in) :is(button,.hcp-deal__lock){display:none}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in) .hcl-pct{background:#BEB9B0;text-decoration:line-through}
+#HabitCartDrawer.hcl .hcp-deals.hcl-expired .hcp-deal:not(.is-in)::after{content:"Missed it";margin-left:auto;font-size:12px;font-weight:800;color:#6A6673;white-space:nowrap}
+
+/* ---------- coupons ---------- */
+.hcl-coupon{background:#fff;border:1px solid #E5DED2;border-radius:16px;overflow:hidden;color:#16151C}
+.hcl-coupon[hidden]{display:none}
+.hcl-coupon__best{display:flex;align-items:center;gap:11px;padding:12px}
+.hcl-coupon__best>i{flex:0 0 38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#E8EEFF;color:#2B4FD0;font-style:normal;font-weight:900;font-size:19px;transform:rotate(-8deg)}
+.hcl-coupon__best>div{flex:1;min-width:0}
+.hcl-coupon b{display:block;font-size:14px;line-height:1.3}
+.hcl-coupon small{display:block;margin-top:1px;font-size:12px;color:#6A6673}
+#HabitCartDrawer .hcl-coupon__best button{flex:0 0 auto;min-height:36px;padding:0 15px;border:1.5px solid #2B4FD0;border-radius:10px;background:#fff;color:#2B4FD0;font:800 13px 'Instrument Sans',sans-serif;text-transform:uppercase;cursor:pointer}
+#HabitCartDrawer .hcl-coupon__best button:disabled{border-color:#D2CCC0;color:#9C978D;cursor:default}
+.hcl-coupon[data-state=on]{background:#F0FBF3;border-color:#9BD8B0}
+.hcl-coupon[data-state=on] .hcl-coupon__best>i{background:#1F9D57;color:#fff}
+.hcl-coupon[data-state=on] b{color:#157F42}
+#HabitCartDrawer .hcl-coupon[data-state=on] .hcl-coupon__best button{border-color:transparent;background:none;color:#C8283F}
+#HabitCartDrawer .hcl-coupon__all{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;border:0;border-top:1px dashed #DDD4C4;border-radius:0;background:none;color:#4A4753;font:700 12.5px 'Instrument Sans',sans-serif;cursor:pointer}
+.hcl-coupon__all span{font-size:17px;transition:transform .2s}
+.hcl-coupon__all[aria-expanded=true] span{transform:rotate(90deg)}
+#HabitCartDrawer.hcl .hcp-offers:not(.hcl-open){display:none}
+
+/* ---------- the Club ---------- */
+#HabitCartDrawer.hcl .hcc{padding:0;border-radius:18px;overflow:hidden}
+#HabitCartDrawer.hcl .hcc::after{display:none}
+#HabitCartDrawer.hcl .hcc>header,#HabitCartDrawer.hcl .hcc-top,#HabitCartDrawer.hcl .hcc>footer>p{display:none!important}
+.hcl-club{padding:16px 14px 14px;text-align:center;color:#F4EFE6;font-family:'Instrument Sans',sans-serif}
+#HabitCartDrawer .hcl-club>p{margin:0;font:500 11px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#E3C77E}
+#HabitCartDrawer .hcl-club h4{margin:7px 0 4px;font:900 19px/1.25 'Unbounded',sans-serif;letter-spacing:-.02em;color:#fff;text-transform:none}
+.hcl-club mark{background:none;color:#E3C77E}
+.hcl-club>span{display:block;font-size:12.5px;color:#C9C4D4}
+#HabitCartDrawer .hcl-club ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0;padding:0}
+#HabitCartDrawer.hcl .hcc .hcl-club li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;margin:0;padding:0;background:none;border:0;text-align:center}
+#HabitCartDrawer.hcl .hcc .hcl-club li img{flex:none;width:72px;height:auto;margin:0 0 7px;border-radius:9px;box-shadow:0 10px 20px -8px rgba(0,0,0,.8)}
+#HabitCartDrawer.hcl .hcc .hcl-club li:nth-child(1) img{transform:rotate(-5deg)}
+#HabitCartDrawer.hcl .hcc .hcl-club li:nth-child(3) img{transform:rotate(5deg)}
+#HabitCartDrawer.hcl .hcc .hcl-club li b{display:block;font-size:13px;color:#fff}
+#HabitCartDrawer.hcl .hcc .hcl-club li small{display:block;font-size:11.5px;font-weight:700;color:#E3C77E}
+#HabitCartDrawer.hcl .hcc .hcl-club li em{display:block;font-style:normal;font-size:10.5px;color:#A9A4B6}
+#HabitCartDrawer .hcl-join{width:100%;min-height:46px;border:0;border-radius:99px;background:linear-gradient(135deg,#F4DC9C,#D9B565);color:#16151C;font:800 14.5px 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 8px 22px -10px rgba(227,199,126,.9)}
+#HabitCartDrawer.hcl .hcc.is-member .hcl-club{display:none}
+#HabitCartDrawer.hcl .hcc:not(.is-member):not(.hcl-open) .hcc-form{display:none}
+#HabitCartDrawer.hcl .hcc:not(.is-member) .hcc-next{display:none}
+#HabitCartDrawer.hcl .hcc-form{margin:0;padding:0 14px 14px}
+#HabitCartDrawer.hcl .hcc-mine{margin:0;padding:8px 8px 4px}
+#HabitCartDrawer.hcl .hcc-mine ul{margin:0;padding:0;display:grid;gap:4px}
+#HabitCartDrawer.hcl .hcc-mine li{margin:0;padding:6px 8px;background:none}
+#HabitCartDrawer.hcl .hcc-mine li.is-locked{display:none}
+#HabitCartDrawer.hcl .hcc-mine li>i,#HabitCartDrawer.hcl .hcc-mine li>img{width:34px;height:34px;flex-basis:34px}
+#HabitCartDrawer.hcl .hcc-next{margin:6px 8px 0;font-size:12px}
+#HabitCartDrawer.hcl .hcc>footer{margin:0;padding:4px 14px 8px;border:0;justify-content:flex-end;min-height:0}
+#HabitCartDrawer.hcl .hcc>footer button{font-size:11.5px;min-height:0;padding:0}
+#HabitCartDrawer.hcl .hcc:not(.is-member)>footer{display:none}
+
+/* ---------- Complete your mix ---------- */
+.hcl-mix{padding:10px;background:#fff;border:1px solid #E5DED2;border-radius:16px;color:#16151C}
+.hcl-mix[hidden]{display:none}
+#HabitCartDrawer .hcl-mix h3{margin:0 0 8px;padding:0;font:500 10px 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#6A6673}
+#HabitCartDrawer .hcl-mix ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hcl-mix li{display:flex;align-items:center;gap:11px;margin:0}
+.hcl-mix__pic{position:relative;flex:0 0 64px;height:64px}
+#HabitCartDrawer .hcl-mix__pic img{width:64px;height:64px;margin:0;border-radius:12px;object-fit:cover}
+.hcl-mix__pic b{position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);background:#FFE34F;border-radius:99px;padding:2px 6px;font:700 9.5px 'Instrument Sans',sans-serif;white-space:nowrap}
+.hcl-mix__text{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.hcl-mix__text strong{font-size:13.5px;line-height:1.2}
+.hcl-mix__text small{font-size:11.5px;line-height:1.3;color:#55515F}
+.hcl-mix__text em{font-style:normal;font-weight:800;font-size:14px;margin-right:6px}
+.hcl-mix__text s{font-size:12px;color:#6A6673}
+#HabitCartDrawer .hcl-mix button{flex:0 0 auto;min-width:74px;min-height:40px;padding:0 10px;border:1.5px solid #16151C;border-radius:99px;background:#fff;color:#16151C;font:700 13px 'Instrument Sans',sans-serif;cursor:pointer}
+#HabitCartDrawer .hcl-mix button.is-done{background:#1F9D57;border-color:#1F9D57;color:#fff}
+
+#HabitCartDrawer.hcl.hcl-empty :is(.hcl-coupon,.hcl-win,.hcl-trust,.hcl-save,.hcl-tiers,.hcl-timer){display:none}
+
+/* ---------- checkout: the one loud thing ---------- */
+#HabitCartDrawer.hcl .habit-cart-drawer__foot{display:block;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E5DED2;box-shadow:0 -10px 28px -18px rgba(22,21,28,.45)}
+.hcl-win{margin:0 0 7px;text-align:center;font-size:12.5px;font-weight:700;color:#4A4753}
+.hcl-win.is-won{color:#157F42}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form{display:block;width:100%;margin:0}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button{position:relative;display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;padding:0 18px;border:0;border-radius:99px;background:linear-gradient(135deg,#FF6A4E,#E8364F);color:#fff;font-size:0!important;overflow:hidden;cursor:pointer;animation:hcl-glow 2.2s ease-in-out infinite}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button>*{display:none}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button::before{content:"Checkout · " attr(data-total) "  →";font:700 17.5px 'Instrument Sans',sans-serif;white-space:pre;position:static!important;transform:none!important;background:none!important;z-index:auto!important;width:auto!important;height:auto!important;transition:none!important}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button::after{content:"";position:absolute;top:0;bottom:0;left:-100px;width:80px;background:linear-gradient(100deg,transparent,rgba(255,236,130,.8),transparent);animation:hcl-shine 2.8s .5s infinite;pointer-events:none}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button:active{transform:scale(.98)}
+.hcl-trust{margin:6px 0 0;text-align:center;font-size:11.5px;color:#6A6673}
+
+#HabitCartDrawer .hcl-bit{position:fixed;z-index:100001;display:block;width:7px;height:11px;border-radius:2px;pointer-events:none}
+#HabitCartDrawer.hcl .habit-cart-drawer__foot form button.hcl-bump{animation:hcl-bump .55s,hcl-glow 2.2s .55s ease-in-out infinite}
+@keyframes hcl-glow{0%,100%{box-shadow:0 6px 16px -6px rgba(232,54,79,.55),0 0 0 0 rgba(255,106,78,.35)}50%{box-shadow:0 8px 28px -4px rgba(232,54,79,.75),0 0 0 6px rgba(255,106,78,.14)}}
+@keyframes hcl-bump{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes hcl-shine{0%{left:-100px}40%,100%{left:110%}}
+@keyframes hcl-beat{50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){
+  #HabitCartDrawer.hcl .habit-cart-drawer__foot form button,.hcl-hurry .hcl-clock{animation:none}
+  #HabitCartDrawer.hcl .habit-cart-drawer__foot form button{box-shadow:0 8px 22px -6px rgba(232,54,79,.7)}
+  #HabitCartDrawer.hcl .habit-cart-drawer__foot form button::after{display:none}
+}

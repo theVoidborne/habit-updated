@@ -1,0 +1,92 @@
+<div id="shopify-section-template--16983220387922__main" class="shopify-section"><!-- blog-template-1.liquid --><style>
+  .sidebar-blog-wrap.is_stuck{padding-top:20px}
+  .blog__item .blog__content{
+    text-align: left;
+  }
+  .article__photo-wrapper.portrait{
+    padding-top: 120% !important;
+    overflow: hidden;
+  }
+  .article__photo-wrapper.square{
+    padding-top: 100% !important;
+    overflow: hidden;
+  }
+  .article__photo-wrapper.landscape{
+    padding-top: 75% !important;
+    overflow: hidden;
+  }
+  .article__photo-wrapper.wide{
+    padding-top: 56% !important;
+    overflow: hidden;
+  }
+  .article__photo-wrapper.portrait img,.article__photo-wrapper.square img, .article__photo-wrapper.landscape img,.article__photo-wrapper.wide img{
+    height: 100%;
+    object-fit: cover;
+  }
+  @media(max-width:749px){
+    .blog__item--3 .article__photo-wrapper{
+      padding-top: 100% !important;
+    }
+  }
+  .template-blog__tags{
+    column-gap: 2.5rem;
+  }
+  .template-blog__tags li a{
+    padding: 1.3rem 0;
+    display:flex;
+    position: relative;
+  }
+  .template-blog__tags li.active a:before, .template-blog__tags li a:hover:before{
+    background-color:var(--g-color-heading);
+    bottom: -1px;
+    content: "";
+    height: 1px;
+    left: 0;
+    position: absolute;
+    width: 100%;
+  }</style><style data-shopify>.customstyletemplate--16983220387922__main{
+      background-color:;
+      padding: 0px 0px 0px 0px;
+      margin: 0px 0px 0px 0px;
+      
+    }@media (max-width:750px){
+      .customstyletemplate--16983220387922__main{
+        padding: 0px 0px 0px 0px;
+        margin: 0px 0px 0px 0px
+      }
+    }</style><div class="customstyletemplate--16983220387922__main">
+  <div class="container">
+    <div class="row "><div class="col-12">
+      <tag-blog class="mb-5 d-block" data-aos="fade-up">
+        <ul class="list-unstyled template-blog__tags border-bottom border-top d-flex justify-content-center">
+          <li class="first-alltag template-tags-item">
+            <a class="h6" href="/blogs/news">All</a>
+          </li></ul>
+        </tag-blog>  
+        <div class="row"></div></div></div>
+  </div>
+</div>
+<script>
+  class TabBlog extends HTMLElement {
+    constructor() {
+      super();
+    }
+    connectedCallback() {
+      this.addActive(); 
+    }
+    addActive(){
+      var currentUrl = window.location.href;
+      var currentTag = 'tagged';
+      var firsTagAll = this.querySelector('.first-alltag');
+
+      if(currentUrl.includes(currentTag)){
+        firsTagAll.classList.remove('active');
+      }
+      else{
+        firsTagAll.classList.add('active');
+      }
+    }
+  }
+  customElements.define("tag-blog", TabBlog);
+</script>
+</div>

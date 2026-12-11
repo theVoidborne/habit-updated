@@ -1,0 +1,53 @@
+{
+  "_how": "The home page promo banner. Set 'live' to product, combo, sale or announcement, edit that block, then run: python3 tools/home_v2.py && python3 tools/club_v2.py && python3 tools/build.py. Preview any block without changing 'live' by opening the home page with ?banner=sale (or combo, product, announcement). 'sample': true shows a SAMPLE tag until the offer is confirmed.",
+  "live": "product",
+  "banners": {
+    "product": {
+      "tag": "This week · easy breathing",
+      "title": "A warm, peppery cup.",
+      "line": "Breathe Well with Lakadong turmeric, licorice, black pepper, kalonji and A2 ghee. Supports easier breathing.",
+      "images": [["/cdn/shop/t/25/assets/habit-banner-breathe.jpg", "45% 50%"]],
+      "products": ["breathe-well-infusion-jar-50g"],
+      "button": "Add to cart",
+      "link": ["Read more", "/products/breathe-well-infusion-jar-50g"],
+      "colour": "#39A0F0",
+      "sample": false
+    },
+    "combo": {
+      "tag": "The winter pair",
+      "title": "One for the throat, one for the night.",
+      "line": "Sore Throat infusion and Golden Latte, together.",
+      "images": [
+        ["/cdn/shop/files/SoreThroatHerbalInfusionAdvertisement.png", "50% 36%"],
+        ["/cdn/shop/files/Golden_Turmeric_Latte_Product_Display.png", "30% 34%"]
+      ],
+      "products": ["sore-throat-infusion-jar-50g", "golden-latte-jar-90g"],
+      "button": "Add both",
+      "link": ["Build your own box", "/pages/hamper"],
+      "colour": "#FF8A5B",
+      "sample": true
+    },
+    "sale": {
+      "tag": "Limited time",
+      "title": "Any 3 blends, 10% off.",
+      "line": "Mix infusions, nutri-mixes and Kanji. The discount applies on the hamper page.",
+      "images": [["/cdn/shop/t/25/assets/habit-img-mixes-banner.jpg", "50% 50%"]],
+      "products": [],
+      "button": "",
+      "link": ["Build your box", "/pages/hamper"],
+      "colour": "#7B5CFF",
+      "sample": true
+    },
+    "announcement": {
+      "tag": "From Dr. Aneet",
+      "title": "Not sure where to start? Ask.",
+      "line": "A free consultation on WhatsApp, before you order anything.",
+      "images": [["/cdn/shop/t/25/assets/habit-img-dr-aneet.jpg", "50% 22%"]],
+      "products": [],
+      "button": "",
+      "link": ["Message Dr. Aneet", "https://wa.me/919910258919?text=Hi%20Dr.%20Aneet%2C%20I%20would%20like%20a%20free%20consultation."],
+      "colour": "#FFE34F",
+      "sample": false
+    }
+  }
+}

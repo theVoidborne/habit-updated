@@ -1,0 +1,66 @@
+/* Bulk gifting with a four-field quote form (gifting and business quote pages). Deep wine and gold on ivory. */
+.hbq{max-width:1180px;margin:0 auto;padding:44px 32px 0;scroll-margin-top:70px;font-family:'Instrument Sans',sans-serif}
+.hbq *{box-sizing:border-box}
+.hbq [hidden]{display:none!important}
+.hbq h2,.hbq p{margin:0;padding:0}
+.hbq-card{background:radial-gradient(110% 80% at 15% 0%,#6A2743,#47182D 45%,#2C0F1E);color:#F4EFE6;border-radius:28px;padding:44px;display:flex;flex-direction:column;gap:18px;text-align:center}
+.hbq .hbq-kicker{font:500 11px/1.4 'DM Mono',monospace;letter-spacing:.15em;text-transform:uppercase;color:#DDB668}
+.hbq .hbq-card h2{font:700 30px/1.25 'Unbounded',sans-serif;letter-spacing:-.015em;text-transform:none;color:#F4EFE6}
+.hbq h2 em{font-family:'Allura',cursive;font-style:normal;font-weight:400;color:#DDB668;font-size:1.5em;line-height:.8;letter-spacing:0}
+
+.hbq-doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hbq .hbq-door{position:relative;display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center;gap:13px;padding:9px 30px 9px 9px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(221,182,104,.3);color:#F4EFE6;text-align:left;cursor:pointer;font-family:inherit}
+.hbq-door img{width:70px;height:70px;object-fit:cover;border-radius:11px;display:block}
+.hbq-door span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hbq-door b{font-size:16px;line-height:1.25}
+.hbq-door small{font-size:13px;color:#D9C5C8;line-height:1.3}
+.hbq-door i{position:absolute;right:11px;top:50%;transform:translateY(-50%);width:18px;height:18px;border-radius:50%;border:1.5px solid rgba(221,182,104,.6);font:700 11px/15px sans-serif;font-style:normal;text-align:center;color:transparent}
+.hbq .hbq-door[aria-pressed="true"]{border-color:#F2DCA6;background:rgba(221,182,104,.18)}
+.hbq-door[aria-pressed="true"] i{background:#F2DCA6;border-color:#F2DCA6;color:#2A1608}
+
+.hbq-form{width:100%;max-width:820px;margin:0 auto;background:#FCFAF6;color:#16151C;border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.hbq .hbq-lead{font:700 18px/1.3 'Unbounded',sans-serif;text-align:center}
+.hbq-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hbq-label{display:flex;flex-direction:column;gap:5px;margin:0;font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;color:#16151C}
+.hbq-label small{font-weight:500;font-size:12px;color:#6A6673}
+.hbq .hbq-field{width:100%;display:block;margin:0;font:500 16px 'Instrument Sans',sans-serif;color:#16151C;background:#fff;border:1.5px solid #E5DED2;border-radius:12px;padding:12px 13px;min-height:48px;appearance:none;-webkit-appearance:none}
+.hbq textarea.hbq-field{resize:vertical;min-height:78px}
+.hbq .hbq-field:focus{outline:none;border-color:#16151C}
+.hbq .hbq-field[aria-invalid="true"]{border-color:#B0413E;background:#FFF6F5}
+.hbq .hbq-error{font-size:13.5px;font-weight:600;color:#8E2C2C}
+.hbq .hbq-send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;border:0;border-radius:99px;background:#25D366;color:#06290F;font:700 16.5px 'Instrument Sans',sans-serif;cursor:pointer;transition:transform .12s}
+.hbq .hbq-send:active{transform:scale(.98)}
+.hbq-send .hbq-wa{width:26px;height:26px;flex:none}
+.hbq .hbq-how{font-size:12.5px;line-height:1.45;text-align:center;color:#6A6673}
+.hbq-how b{white-space:nowrap;color:#16151C}
+.hbq-done{background:#E8F8EE;border:1px solid #A8E3BF;border-radius:14px;padding:12px 14px;text-align:center;font-size:14px;display:flex;flex-direction:column;gap:4px}
+.hbq .hbq-done a{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:#0B6B30;text-decoration:underline;text-underline-offset:3px;vertical-align:middle}
+.hbq-done .hbq-wa{width:17px;height:17px}
+
+.hbq .hbq-fine{font-size:14px;line-height:1.5;color:#E1CFCF}
+.hbq .hbq-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 22px}
+.hbq .hbq-links a{display:inline-flex;align-items:center;gap:7px;min-height:40px;font-weight:700;font-size:14px;color:#F4EFE6;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.hbq-links .hbq-wa{color:#25D366}
+
+/* inside the gifting pages the page already has its side padding */
+.hgf .hbq{padding:0;width:100%}
+.hbq--end .hbq-card{padding-top:28px}
+
+/* the thumb bar steps aside while the keyboard is up */
+body.hbq-typing .hv4-dock{display:none}
+
+@media (max-width:989px){
+  .hbq{padding:26px 12px 0}
+  .hbq-card,.hbq--end .hbq-card{padding:22px 12px 16px;border-radius:22px;gap:12px}
+  .hbq .hbq-card h2{font-size:21px}
+  .hbq-doors{gap:6px}
+  .hbq .hbq-door{display:flex;flex-direction:column;gap:6px;padding:5px 5px 8px;text-align:center;border-radius:13px}
+  .hbq-door img{width:100%;height:auto;aspect-ratio:4/3;border-radius:9px}
+  .hbq-door b{font-size:12px}
+  .hbq-door small{display:none}
+  .hbq-door i{right:9px;top:9px;transform:none;background:rgba(44,15,30,.6)}
+  .hbq-form{padding:15px 13px;gap:10px;border-radius:17px}
+  .hbq .hbq-lead{font-size:15px}
+  .hbq-row{grid-template-columns:minmax(0,1fr);gap:10px}
+  .hbq textarea.hbq-field{min-height:70px}
+}

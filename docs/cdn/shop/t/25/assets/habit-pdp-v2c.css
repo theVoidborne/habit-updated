@@ -1,0 +1,400 @@
+/* offers are a fold on phones; on laptops they look as before */
+.pdp2-offers>summary{list-style:none;cursor:default}
+.pdp2-offers>summary::-webkit-details-marker{display:none}
+.pdp2-glance,.pdp2 .pdp2-desc,.pdp2 .pdp2-for{display:none}
+
+/* chat screenshots, swiped sideways (laptop and phone) */
+.pdp2-chats{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:2px 16px 6px;scroll-padding-inline:16px;max-width:1240px;margin:0 auto}
+.pdp2-chats::-webkit-scrollbar{display:none}
+.pdp2-chats>*{flex:0 0 auto;scroll-snap-align:start}
+.pdp2-ss{padding:0;border:1px solid rgba(22,21,28,.12);border-radius:18px;overflow:hidden;background:#fff;cursor:zoom-in;line-height:0}
+.pdp2-ss{min-width:150px}
+.pdp2-ss img{display:block;width:auto;height:auto;max-width:min(76vw,300px);max-height:470px}
+.pdp2-chat{width:min(66vw,258px);border-radius:18px;overflow:hidden;border:1px solid rgba(22,21,28,.12);background:#EFE7DD;display:flex;flex-direction:column;min-height:330px}
+.pdp2-chat header{display:flex;align-items:center;gap:9px;background:#1F5C52;color:#fff;padding:11px 12px;font-size:13px}
+.pdp2-chat header i{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:12px}
+.pdp2-chat header .pdp2-sample{margin-left:auto;background:#fff}
+.pdp2-chat__body{display:flex;flex-direction:column;gap:9px;padding:12px 11px 16px}
+.pdp2-chat__body small{align-self:center;background:#fff;border-radius:8px;padding:3px 9px;font-size:10px;color:#5C5866}
+.pdp2-chat__body p{margin:0;max-width:88%;align-self:flex-start;background:#fff;border-radius:4px 14px 14px 14px;padding:9px 11px 6px;font-size:13.5px;line-height:1.42;color:#16151C}
+.pdp2-chat__body p.is-me{align-self:flex-end;background:#D9FDD3;border-radius:14px 4px 14px 14px}
+.pdp2-chat__body time{display:block;text-align:right;font-size:9.5px;color:#7A7684;margin-top:3px}
+.pdp2-zoom{border:0;padding:0;background:transparent;max-width:94vw;max-height:90vh}
+.pdp2-zoom::backdrop{background:rgba(22,21,28,.82)}
+.pdp2-zoom img{display:block;max-width:94vw;max-height:90vh;width:auto;height:auto;border-radius:14px}
+@media (min-width:1272px){.pdp2-chats{padding-inline:0}}
+
+/* ================= phone layout =================
+   Earthful: inset gallery with the next shot peeking, thumbnails under it, footer frozen on screen, mini products.
+   Sereko: stars, name left and price right, a short description, tablets and "For:", then benefits and ingredients.
+   Laptop layout is not touched. Product images stay 4:5 on both, so one image set serves both. */
+@media (max-width:989px){
+  body{padding-bottom:calc(142px + env(safe-area-inset-bottom,0px))}
+  /* more of the product on the first screen: no announcement strip */
+  .shopify-section-group-header-group:has(.habit-announcement){display:none!important}
+
+  /* gallery */
+  .pdp2 .pdp2-gallery{--gw:clamp(210px,min(76vw,calc((100svh - 520px)*.8)),420px);position:static;display:flex;flex-direction:column;padding:10px 0 0}
+  .pdp2 .pdp2-gallery__main{order:1;border-radius:0;background:none;overflow:visible;max-height:none}
+  .pdp2 .pdp2-gallery__track{gap:10px;padding:0 16px;scroll-padding-inline:16px;height:auto}
+  .pdp2 .pdp2-gallery__track::after{content:"";flex:0 0 calc(100% - var(--gw) - 10px)}
+  .pdp2 .pdp2-gallery__slide{flex:0 0 var(--gw);aspect-ratio:4/5;height:auto;border-radius:16px}
+  .pdp2 .pdp2-gallery__chip,.pdp2 .pdp2-gallery__count,.pdp2 .pdp2-gallery__bar{display:none}
+  .pdp2 .pdp2-gallery .pdp2-gallery__dots{display:none!important}
+  .pdp2 .pdp2-gallery__thumbs{order:2;display:flex;flex-direction:row;justify-content:safe center;gap:8px;padding:9px 16px 0;overflow-x:auto;scrollbar-width:none;max-height:none}
+  .pdp2 .pdp2-gallery__thumbs button{position:relative;flex:none;width:40px;aspect-ratio:4/5;padding:0;border-radius:8px;overflow:hidden;border:1.5px solid transparent;background:#EFE7DA;opacity:.65}
+  .pdp2 .pdp2-gallery__thumbs button.is-on{border-color:var(--ink,#16151C);opacity:1}
+  .pdp2 .pdp2-gallery__thumbs img{width:100%;height:100%;object-fit:cover}
+  .pdp2 .pdp2-gallery__thumbs i{position:absolute;right:3px;bottom:3px;font-style:normal;font-size:8px;line-height:1;background:rgba(22,21,28,.72);color:#fff;border-radius:99px;padding:2px 4px}
+
+  /* text, in the order it is read */
+  .pdp2-hero .pdp2-buy{display:flex;flex-direction:column;padding:11px 16px 8px}
+  .pdp2-hero .pdp2-buy>.pdp2-rating{order:1}
+  .pdp2-hero .pdp2-buy>.pdp2-intro{order:2}
+  .pdp2-hero .pdp2-buy>.pdp2-desc{order:3}
+  .pdp2-hero .pdp2-buy>.pdp2-tags{order:4}
+  .pdp2-hero .pdp2-buy>.pdp2-for{order:5}
+  .pdp2-hero .pdp2-buy>.pdp2-range{order:14}
+  .pdp2-hero .pdp2-buy>.pdp2-label:has(+.pdp2-formats){order:7}
+  .pdp2-hero .pdp2-buy>.pdp2-formats{order:8}
+  .pdp2-hero .pdp2-buy>.pdp2-label:has(+.pdp2-packs){order:9}
+  .pdp2-hero .pdp2-buy>.pdp2-packs{order:10}
+  .pdp2-hero .pdp2-buy>.pdp2-perks{order:11}
+  .pdp2-hero .pdp2-buy>.pdp2-cta{order:12}
+  .pdp2-hero .pdp2-buy>.pdp2-assure{order:13}
+  .pdp2-hero .pdp2-buy>p:not([class]){order:14}
+  .pdp2-hero .pdp2-buy>.pdp2-offers{order:15}
+  .pdp2-hero .pdp2-buy>.pdp2-glance{order:16}
+  .pdp2-hero .pdp2-buy>#pdp2-breakdown{order:17}
+  .pdp2-hero .pdp2-buy>#pdp2-routine{order:18}
+  .pdp2-hero .pdp2-buy>.pdp2-sec--col:not([id]){order:19}
+
+  .pdp2 .pdp2-buy .pdp2-rating{font-size:12.5px;gap:7px;margin:0}
+  .pdp2 .pdp2-buy .pdp2-rating .pdp2-pill{display:none}
+  .pdp2 .pdp2-buy .pdp2-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;margin-top:7px;gap:3px 10px}
+  .pdp2 .pdp2-buy .pdp2-intro h1{grid-column:1;grid-row:1;font-size:23px;line-height:1.12;margin:0}
+  .pdp2 .pdp2-buy .pdp2-intro__sub{display:block;grid-column:1;grid-row:2;font-size:clamp(9.5px,2.75vw,11.5px);white-space:nowrap}
+  .pdp2 .pdp2-buy .pdp2-price{grid-column:2;grid-row:1/span 2;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:150px;gap:2px 6px;margin:0}
+  .pdp2 .pdp2-buy .pdp2-price b{font-size:20px;flex-basis:100%;text-align:right}
+  .pdp2 .pdp2-buy .pdp2-price s{font-size:11.5px}
+  .pdp2 .pdp2-buy .pdp2-price em{font-size:10px;padding:2px 7px}
+  .pdp2 .pdp2-buy .pdp2-price small{display:none}
+
+  /* Sereko under the name: a short description, tablets, "For:" */
+  .pdp2 .pdp2-buy>.pdp2-problem{display:none}
+  .pdp2 .pdp2-buy>.pdp2-desc{display:block;margin:9px 0 0;font-size:13px;line-height:1.45;color:var(--ink,#16151C)}
+  .pdp2 .pdp2-buy>.pdp2-tags{display:flex;flex-wrap:nowrap;justify-content:flex-start;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
+  .pdp2 .pdp2-buy>.pdp2-tags span{flex:0 0 auto;background:var(--paper,#FCFAF6);border:1px solid rgba(22,21,28,.16);border-radius:999px;padding:6px 10px;font-size:clamp(9.5px,2.7vw,11.5px);font-weight:600;white-space:nowrap}
+  .pdp2 .pdp2-tags span i{display:none}
+  .pdp2 .pdp2-buy>.pdp2-for{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0 0;font-size:11.5px}
+  .pdp2-for span::before{content:"✓";color:var(--acc);font-weight:800;margin-right:4px}
+
+  /* mini products (Earthful) */
+  .pdp2 .pdp2-buy .pdp2-range{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;border-top:1px solid var(--line,#E5DED2);padding-top:18px}
+  .pdp2 .pdp2-range::before{content:"Explore the range";grid-column:1/-1;font-size:14px;font-weight:700;margin-bottom:2px}
+  .pdp2 .pdp2-range__item{gap:7px}
+  .pdp2 .pdp2-range__item>span{width:100%;height:auto;max-width:none;aspect-ratio:1}
+  .pdp2 .pdp2-range__item small{font-size:9px;white-space:normal}
+
+  /* format + packs: Earthful's tall capsules */
+  .pdp2 .pdp2-buy>.pdp2-label:has(+.pdp2-formats),.pdp2 .pdp2-buy>.pdp2-label:has(+.pdp2-packs){display:flex}
+  .pdp2 .pdp2-buy .pdp2-label{margin:24px 0 10px}
+  .pdp2 .pdp2-buy .pdp2-formats{margin-top:0}
+  .pdp2 .pdp2-buy .pdp2-formats button{padding:11px 16px;font-size:13px}
+  /* two and a half cards on screen: the cut-off third card says "swipe" by itself */
+  .pdp2 .pdp2-buy .pdp2-packs.pdp2-rail{grid-auto-columns:clamp(122px,calc((100vw - 52px)/2.42),150px);gap:10px;margin-top:0;padding-top:12px;padding-bottom:14px}
+  .pdp2-hero .pdp2-buy>.pdp2-more{order:10}
+  .pdp2 .pdp2-buy>.pdp2-label:has(+.pdp2-packs) span{display:none}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack{border-radius:42px;padding:22px 7px 16px;row-gap:4px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack.is-on{background:#fff}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack__save{background:#F1ECE2}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack__img{height:60px;margin:4px 0 8px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack__img i{width:42px;height:56px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack__img i+i{margin-left:-18px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__name{font-size:13.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__sub{display:block;order:1;flex-basis:100%;font-size:10.5px;min-height:2.6em}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack s{order:2;flex-basis:100%;font-size:11.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__price{order:3;flex-basis:100%;font-size:16px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__unit{order:4;font-size:10px}
+  .pdp2 .pdp2-buy .pdp2-perks{margin-top:8px;padding:13px;gap:9px;font-size:12.5px}
+
+  /* the one Add to cart on the page; the frozen footer covers the rest */
+  .pdp2 .pdp2-buy .pdp2-cta{display:block;margin-top:14px}
+  .pdp2 .pdp2-buy .pdp2-add{width:100%;min-height:54px;border-radius:999px;font-size:15px}
+  .pdp2 .pdp2-buy .pdp2-assure{margin-top:12px;gap:6px 14px}
+
+  /* offers fold */
+  .pdp2 .pdp2-offers{margin-top:20px;border-top:1px solid var(--line,#E5DED2)}
+  .pdp2 .pdp2-buy .pdp2-offers>summary{display:flex;align-items:center;margin:0!important;padding:17px 2px;cursor:pointer}
+  .pdp2 .pdp2-offers>summary span{font-size:0}
+  .pdp2 .pdp2-offers>summary span::after{content:"+";font-size:22px;color:var(--ink,#16151C)}
+  .pdp2 .pdp2-offers[open]>summary span::after{content:"–"}
+  .pdp2 .pdp2-offers .pdp2-rail{padding-bottom:16px}
+
+  /* Sereko: benefits open; then the ingredient cards, swiped one by one */
+  .pdp2 .pdp2-glance{display:block;min-width:0}
+  .pdp2-glance details{border-top:1px solid var(--line,#E5DED2)}
+  .pdp2-glance summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 2px;font-size:15px;font-weight:700;list-style:none;cursor:pointer}
+  .pdp2-glance summary::-webkit-details-marker{display:none}
+  .pdp2-glance summary::after{content:"+";font-size:22px;font-weight:400}
+  .pdp2-glance details[open]>summary::after{content:"–"}
+  .pdp2-glance ul{list-style:none;margin:0;padding:0 0 20px}
+  .pdp2-glance__ben{display:grid;gap:12px}
+  .pdp2-glance__ben li{display:flex;align-items:center;gap:12px;font-size:13.5px}
+  .pdp2-glance__ben i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--acc-soft);font-style:normal;font-weight:700}
+  .pdp2-glance__ing{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:2px 16px 22px;scroll-padding-inline:16px}
+  .pdp2-glance__ing::-webkit-scrollbar{display:none}
+  .pdp2 .pdp2-glance__ing .pdp2-ing2{flex:0 0 78%;width:auto;scroll-snap-align:start;scroll-snap-stop:always}
+  .pdp2 .pdp2-glance__ing .pdp2-ing2 h3{font-size:17px}
+  .pdp2 .pdp2-glance__ing .pdp2-ing2 p{min-height:4.4em;-webkit-line-clamp:3;font-size:12.5px;margin:5px 0 10px}
+
+  /* the remaining folds, then pairings, then videos */
+  .pdp2 .pdp2-hero .pdp2-buy>.pdp2-sec--col,.pdp2-hero .pdp2-buy>.pdp2-sec--col{align-self:stretch;width:100%;max-width:none;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .pdp2 .pdp2-hero .pdp2-buy>.pdp2-sec--col>*,.pdp2-hero .pdp2-buy>.pdp2-sec--col>*{width:100%;max-width:none;margin-left:0;margin-right:0}
+  .pdp2 .pdp2-hero .pdp2-buy>#pdp2-breakdown{padding-top:0}
+  .pdp2 #pdp2-breakdown .pdp2-sec__head,.pdp2 #pdp2-breakdown .pdp2-acc details:nth-child(2){display:none}
+  .pdp2 #pdp2-breakdown .pdp2-acc{margin-top:0}
+  .pdp2 #pdp2-breakdown summary{padding:17px 2px;text-transform:none;letter-spacing:0;font-size:15px}
+
+  /* the rest of the page: more air, less repeating and moving */
+  .pdp2 .pdp2-sec{padding-top:48px}
+  .pdp2 .pdp2-sec h2{font-size:23px}
+  .shopify-section:has(> .pdp2-jump),.shopify-section:has(> .habit-value-scroller),#shopify-section-pdp2-pdp2-inside,#pdp2-ingredients{display:none!important}
+  .pdp2 .pdp2-rev__filters,.pdp2 .pdp2-rev__bars,.pdp2 .pdp2-rev__item:nth-child(n+3){display:none}
+  .pdp2 .pdp2-wall>:nth-child(n+7){display:none}
+  .pdp2 .pdp2-lib__grid:not(.is-filtered) .pdp2-lib__item:nth-child(n+5){display:none}
+
+  /* footer on phones: always on screen; thumbnail, pick and price, then quantity and the button */
+  .pdp2 .pdp2-bar,.pdp2 .pdp2-bar.is-hidden{transform:none}
+  body.habit-cart-open .pdp2 .pdp2-bar{transform:translateY(110%)}
+}
+
+/* pack row: show plainly that it scrolls (faded right edge, arrows, progress, count). Only when it overflows. */
+.pdp2 .pdp2-packs.has-more{-webkit-mask-image:linear-gradient(90deg,#000 84%,rgba(0,0,0,.22));mask-image:linear-gradient(90deg,#000 84%,rgba(0,0,0,.22))}
+.pdp2 .pdp2-more{display:flex;align-items:center;gap:14px;margin:0 0 4px}
+.pdp2 .pdp2-more[hidden]{display:none}
+.pdp2-more>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pdp2-more i{display:block;width:100%;max-width:150px;height:3px;border-radius:9px;background:rgba(22,21,28,.12);overflow:hidden}
+.pdp2-more i b{display:block;height:100%;border-radius:9px;background:#16151C;transition:margin-left .15s linear}
+.pdp2-more span{font-size:11.5px;font-weight:600;color:#16151C}
+.pdp2-more button{flex:none;width:36px;height:36px;border-radius:50%;border:0;padding:0 0 3px;background:#16151C;color:#F4EFE6;font-size:21px;font-weight:400;line-height:1;cursor:pointer}
+.pdp2-more button:disabled{background:transparent;color:rgba(22,21,28,.3);box-shadow:inset 0 0 0 1px rgba(22,21,28,.18);cursor:default}
+
+/* ================= the frozen footer, laptop and phone =================
+   Quiet and premium: ink ground, one solid ivory button, a hairline quantity box, no colour shouting,
+   no glow or moving parts. Discount as a percentage. */
+.pdp2 .pdp2-bar{background:#16151C;color:#F4EFE6;border-top:1px solid rgba(244,239,230,.10);box-shadow:0 -10px 30px rgba(22,21,28,.18)}
+.pdp2 .pdp2-bar .pdp2-bar__strip,.pdp2 .pdp2-bar.is-top .pdp2-bar__strip{display:block;min-height:0;background:none;color:rgba(244,239,230,.88);font-size:13px;font-weight:500;letter-spacing:.01em;line-height:1.2;text-align:center;padding:10px 16px 0}
+.pdp2 .pdp2-bar__strip b{color:#FF8A6B;font-weight:700}
+.pdp2 .pdp2-bar__strip::after{content:"";display:block;height:5px;margin:6px auto 0;max-width:1240px;border-radius:9px;background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D) left center/var(--p,0%) 100% no-repeat rgba(244,239,230,.18)}
+.pdp2 .pdp2-ship i{background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D)!important}
+/* amount still to go: sunny yellow. Free delivery reached: everything turns green. */
+.pdp2 .pdp2-bar .pdp2-bar__strip b{color:#FFE34F}
+.pdp2 .pdp2-bar .pdp2-bar__strip.is-done b{color:#6EE7A0}
+.pdp2 .pdp2-bar .pdp2-bar__strip.is-done::after{background:linear-gradient(90deg,#22C55E,#6EE7A0)}
+.pdp2 .pdp2-perks.is-done .pdp2-ship i{background:linear-gradient(90deg,#15803D,#22C55E)!important}
+.pdp2 .pdp2-perks.is-done [data-pdp2-ship-text]{color:#15803D;font-weight:700}
+
+/* HABIT Points: tap the row to read what they are */
+.pdp2 .pdp2-pts summary{display:flex;align-items:center;gap:8px;list-style:none;cursor:pointer;min-height:28px}
+.pdp2 .pdp2-pts summary::-webkit-details-marker{display:none}
+.pdp2 .pdp2-pts summary em{flex:none;margin-left:auto;width:22px;height:22px;border-radius:50%;border:1.5px solid #16151C;display:grid;place-items:center;font:italic 700 13px/1 Georgia,serif;color:#16151C;transition:background .15s}
+.pdp2 .pdp2-pts[open] summary em{background:#16151C;color:#FFF7DF}
+.pdp2 .pdp2-pts__pop{margin:8px 0 4px;background:#fff;border:1px solid rgba(22,21,28,.12);border-radius:12px;padding:14px;box-shadow:0 10px 26px rgba(22,21,28,.10);text-align:left}
+.pdp2 .pdp2-pts__pop h4{margin:0 0 5px;font:700 14.5px/1.3 var(--body,sans-serif);letter-spacing:0;text-transform:none;color:#16151C}
+.pdp2 .pdp2-pts__pop p{margin:0 0 13px;font-size:13.5px;line-height:1.5;color:#3E3B47}
+.pdp2 .pdp2-pts__pop ul{list-style:none;margin:0 0 12px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px 12px}
+.pdp2 .pdp2-pts__pop li{position:relative;margin:0;padding-left:15px;font-size:13px;line-height:1.35;color:#16151C}
+.pdp2 .pdp2-pts__pop li::before{content:"✓";position:absolute;left:0;font-weight:800;color:#7B5CFF}
+.pdp2 .pdp2-pts__pop a{font-size:13.5px;font-weight:700;color:#16151C;text-decoration:underline;text-underline-offset:3px}
+.pdp2 .pdp2-bar .pdp2-bar__thumb{background:#F4EFE6;border:0}
+.pdp2 .pdp2-bar .pdp2-bar__name span{font-size:13.5px;font-weight:500;letter-spacing:.01em;color:rgba(244,239,230,.82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.pdp2 .pdp2-bar .pdp2-bar__price b{font-family:var(--body,sans-serif);font-size:22px;font-weight:700;letter-spacing:-.01em;color:#F4EFE6;font-variant-numeric:tabular-nums}
+.pdp2 .pdp2-bar .pdp2-bar__price s{font-size:13.5px;color:rgba(244,239,230,.6)}
+.pdp2 .pdp2-bar .pdp2-bar__price em{display:inline-block;font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1.2;padding:4px 10px;background:#FFE34F;border-radius:999px;color:#16151C;align-self:center}
+.pdp2 .pdp2-bar .pdp2-bar__price em[hidden]{display:none}
+/* quantity: one hairline box, thin keys, a clear number */
+.pdp2 .pdp2-bar .pdp2-bar__qty{display:grid;grid-template-columns:40px 1fr 40px;align-items:stretch;height:50px;padding:0;overflow:hidden;border-radius:12px;border:1px solid rgba(244,239,230,.24);background:transparent;color:#F4EFE6}
+.pdp2 .pdp2-bar .pdp2-bar__qty button{width:auto;height:100%;border-radius:0;padding:0 0 2px;font-family:var(--body,sans-serif);font-size:21px;font-weight:400;line-height:1;background:transparent;color:#F4EFE6}
+.pdp2 .pdp2-bar .pdp2-bar__qty button.is-min{color:rgba(244,239,230,.28)}
+.pdp2 .pdp2-bar .pdp2-bar__qty button:active{background:rgba(244,239,230,.10)}
+.pdp2 .pdp2-bar .pdp2-bar__qty span{align-self:center;font-family:var(--body,sans-serif);font-weight:600;font-size:17px;text-align:center;color:#F4EFE6;font-variant-numeric:tabular-nums}
+/* the button */
+.pdp2 .pdp2-bar .pdp2-bar__btn{min-height:50px;border-radius:12px;border:1px solid #F4EFE6;background:#F4EFE6;color:#16151C;font-size:15px;font-weight:700;letter-spacing:.02em;transition:background .15s,transform .12s}
+.pdp2 .pdp2-bar .pdp2-bar__btn:active{transform:scale(.985)}
+.pdp2 .pdp2-bar .pdp2-bar__btn.is-added{background:#B7D3BF;border-color:#B7D3BF;color:#16151C}
+.pdp2 .pdp2-bar .pdp2-bar__buy{min-height:50px;border-radius:12px;background:transparent;color:#F4EFE6;border:1px solid rgba(244,239,230,.32)}
+
+/* daily lineup: ring drawn inside the picture, so the swipe row can't clip it */
+.pdp2 .pdp2-line__step.is-here .pdp2-line__img{outline:0;position:relative}
+.pdp2 .pdp2-line__step.is-here .pdp2-line__img::after{content:"";position:absolute;inset:0;border:2px solid #16151C;border-radius:inherit;pointer-events:none;z-index:2}
+
+/* the review app's empty block left a white gap above the page footer */
+.shopify-section.index-section:has([id*="judge_me"]){display:none!important}
+
+/* short phone screens: a slightly smaller shot so name, price and description still show above the footer */
+@media (max-width:989px) and (max-height:720px){
+  .pdp2 .pdp2-gallery{--gw:clamp(170px,calc((100svh - 480px)*.8),300px);padding-top:8px}
+  .pdp2 .pdp2-gallery__thumbs{padding-top:7px}
+  .pdp2 .pdp2-gallery__thumbs button{width:30px;border-radius:6px}
+  .pdp2-hero .pdp2-buy{padding-top:8px}
+  .pdp2 .pdp2-buy .pdp2-intro__sub{display:none}
+  .pdp2 .pdp2-buy>.pdp2-desc{margin-top:6px;font-size:12px;line-height:1.38}
+  .pdp2 .pdp2-buy>.pdp2-tags,.pdp2 .pdp2-buy>.pdp2-for{margin-top:7px}
+}
+
+/* ================= readability and a bigger shot (round 10) =================
+   Larger type through the first part of the page, for every age group. On phones the main shot
+   takes most of the width, so the next one only peeks in. */
+@media (max-width:989px){
+  body{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+  .pdp2 .pdp2-gallery{--gw:clamp(240px,min(82vw,calc((100svh - 400px)*.8)),440px);padding-top:8px}
+  .pdp2 .pdp2-gallery__thumbs{padding-top:7px}
+  .pdp2 .pdp2-gallery__thumbs button{width:34px;border-radius:7px}
+  .pdp2-hero .pdp2-buy{padding-top:9px}
+  .pdp2 .pdp2-buy .pdp2-rating{font-size:14px}
+  .pdp2 .pdp2-buy .pdp2-intro{margin-top:5px}
+  .pdp2 .pdp2-buy .pdp2-intro h1{font-size:clamp(22px,6.05vw,27px);white-space:nowrap}
+  .pdp2 .pdp2-buy .pdp2-intro__sub{display:block;font-size:13px;line-height:1.35;white-space:normal;text-wrap:balance}
+  .pdp2 .pdp2-buy .pdp2-price{max-width:158px;column-gap:5px}
+  .pdp2 .pdp2-buy .pdp2-price b{font-size:24px}
+  .pdp2 .pdp2-buy .pdp2-price s{font-size:12.5px}
+  .pdp2 .pdp2-buy .pdp2-price em{font-size:11px}
+  .pdp2 .pdp2-buy>.pdp2-desc{margin-top:7px;font-size:15px;line-height:1.4}
+  .pdp2 .pdp2-buy>.pdp2-tags{margin-top:10px;gap:5px}
+  .pdp2 .pdp2-buy>.pdp2-tags span{padding:7px 8px;font-size:clamp(10.5px,2.9vw,12.5px)}
+  .pdp2 .pdp2-buy>.pdp2-for{margin-top:10px;font-size:13.5px}
+  .pdp2 .pdp2-range::before{font-size:16px}
+  .pdp2 .pdp2-range__item small{font-size:11px}
+  .pdp2 .pdp2-buy .pdp2-label{font-size:16px}
+  .pdp2 .pdp2-buy .pdp2-formats button{font-size:14.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__name{font-size:15px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__sub{font-size:12px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack s{font-size:12.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__price{font-size:17px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__unit{font-size:12px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__badge{font-size:10.5px}
+  .pdp2 .pdp2-buy .pdp2-perks{font-size:14px}
+  .pdp2 .pdp2-buy .pdp2-perks span{font-size:14px}
+  .pdp2 .pdp2-buy .pdp2-add{font-size:17px}
+  .pdp2 .pdp2-buy .pdp2-assure span{font-size:12.5px}
+  .pdp2-more span{font-size:13px}
+
+  /* footer, as on the live site: one slim row (picture, name and price, outlined pill), in black,
+     with the free delivery line above it. The pill becomes a quantity box once the pick is in the cart. */
+  .pdp2 .pdp2-bar{border-radius:0}
+  .pdp2 .pdp2-bar .pdp2-bar__strip,.pdp2 .pdp2-bar.is-top .pdp2-bar__strip{font-size:12px;padding:7px 10px 0}
+  .pdp2 .pdp2-bar .pdp2-bar__strip::after{margin-top:5px;height:4px}
+  .pdp2 .pdp2-bar .pdp2-bar__body{display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-areas:"pic name act" "pic price act";column-gap:10px;row-gap:3px;align-items:center;padding:8px 10px}
+  .pdp2 .pdp2-bar .pdp2-bar__name{display:contents}
+  .pdp2 .pdp2-bar .pdp2-bar__thumb{grid-area:pic;width:42px;height:42px;border-radius:12px}
+  .pdp2 .pdp2-bar .pdp2-bar__name span{grid-area:name;align-self:end;font-size:13px;font-weight:700;letter-spacing:0;line-height:1.25;color:#F4EFE6}
+  .pdp2 .pdp2-bar .pdp2-bar__price,.pdp2 .pdp2-bar.is-top .pdp2-bar__price{grid-area:price;align-self:start;display:flex;flex-direction:row;align-items:center;gap:6px;min-width:0}
+  .pdp2 .pdp2-bar .pdp2-bar__price b{font-size:15px;line-height:1.2}
+  .pdp2 .pdp2-bar .pdp2-bar__price s{font-size:12px}
+  .pdp2 .pdp2-bar .pdp2-bar__price em{font-size:10.5px;padding:2px 7px;white-space:nowrap}
+  .pdp2 .pdp2-bar .pdp2-bar__row{grid-area:act;display:flex;width:112px;margin:0}
+  .pdp2 .pdp2-bar .pdp2-bar__buy,.pdp2 .pdp2-bar .pdp2-bar__qty{display:none}
+  .pdp2 .pdp2-bar .pdp2-bar__btn{flex:1;min-height:42px;padding:0 6px;border-radius:99px;border:1.5px solid #F4EFE6;background:transparent;color:#F4EFE6;font-size:13px;font-weight:800;letter-spacing:0;white-space:nowrap}
+  .pdp2 .pdp2-bar .pdp2-bar__btn:active{background:rgba(244,239,230,.14)}
+  .pdp2 .pdp2-bar .pdp2-bar__btn.is-added{background:#B7D3BF;border-color:#B7D3BF;color:#16151C}
+  .pdp2 .pdp2-bar.has-line .pdp2-bar__btn{display:none}
+  .pdp2 .pdp2-bar.has-line .pdp2-bar__qty{display:grid;flex:1;grid-template-columns:36px 1fr 36px;height:42px;border-radius:99px;border:1.5px solid #F4EFE6}
+  .pdp2 .pdp2-bar.has-line .pdp2-bar__qty span{font-size:16px}
+}
+/* short phone screens: the swipe peek replaces the thumbnail row, so the shot can stay large */
+@media (max-width:989px) and (max-height:720px){
+  .pdp2 .pdp2-gallery{--gw:clamp(220px,calc((100svh - 345px)*.8),82vw);padding-top:6px}
+  .pdp2 .pdp2-gallery__thumbs{display:none}
+  .pdp2 .pdp2-buy .pdp2-intro__sub{display:none}
+  .pdp2 .pdp2-buy>.pdp2-desc{font-size:14px}
+}
+/* laptop: the same layout, type a step larger */
+@media (min-width:990px){
+  .pdp2 .pdp2-buy .pdp2-rating{font-size:14.5px}
+  .pdp2 .pdp2-buy .pdp2-intro__sub{font-size:15px}
+  .pdp2 .pdp2-buy .pdp2-price s{font-size:14.5px}
+  .pdp2 .pdp2-buy .pdp2-price em{font-size:11.5px}
+  .pdp2 .pdp2-buy>.pdp2-problem{font-size:17px}
+  .pdp2 .pdp2-buy>.pdp2-tags span{font-size:13.5px}
+  .pdp2 .pdp2-buy .pdp2-formats button{font-size:14.5px}
+  .pdp2 .pdp2-buy .pdp2-range__item small{font-size:11px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__name{font-size:14.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack s{font-size:12px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__price{font-size:16.5px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__unit{font-size:12px}
+  .pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__badge{font-size:10.5px}
+  .pdp2 .pdp2-buy .pdp2-perks span{font-size:14px}
+  .pdp2 .pdp2-buy .pdp2-add{font-size:17px}
+  .pdp2 .pdp2-buy .pdp2-assure span{font-size:13px}
+  .pdp2 .pdp2-bar .pdp2-bar__btn{font-size:16px}
+  /* four or five packs side by side have less room */
+  .pdp2 .pdp2-buy .pdp2-packs:has(>.pdp2-pack:nth-child(4)) .pdp2-pack .pdp2-pack__name{font-size:12.5px}
+  .pdp2 .pdp2-buy .pdp2-packs:has(>.pdp2-pack:nth-child(4)) .pdp2-pack .pdp2-pack__price{font-size:15px}
+  .pdp2 .pdp2-buy .pdp2-packs:has(>.pdp2-pack:nth-child(4)) .pdp2-pack s{font-size:11px}
+  .pdp2 .pdp2-buy .pdp2-packs:has(>.pdp2-pack:nth-child(4)) .pdp2-pack .pdp2-pack__unit{font-size:11px}
+}
+
+/* product page goals: green delivery bar, then the tiered discount bar */
+.pdp2 .pdp2-buy .pdp2-perks .pdp2-goals{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+.pdp2 .pdp2-perks .pdp2-goals div{display:block}
+.pdp2 .pdp2-perks .pdp2-goals p{margin:0;font-size:13.5px;font-weight:600;line-height:1.35}
+.pdp2 .pdp2-perks .pdp2-goals p span{font-size:13.5px}
+.pdp2 .pdp2-perks .pdp2-free p{display:flex;align-items:center;gap:8px}
+.pdp2 .pdp2-perks .pdp2-free p i{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:50%;background:#CFC7B8;color:#fff;font-style:normal;font-size:12px;font-weight:800}
+.pdp2 .pdp2-perks .pdp2-free.is-done p i{background:#15803D}
+.pdp2-goals em{font-style:normal;color:#15803D;font-weight:800}
+.pdp2 .pdp2-goals b{color:#C4104F;font-weight:800}
+.pdp2-free__bar{display:block;height:7px;margin-top:6px;border-radius:99px;background:#EADFC7;overflow:hidden}
+.pdp2-free__bar u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#15803D,#22C55E);transition:width .4s}
+.pdp2 .pdp2-perks .pdp2-off{padding-top:11px;border-top:1px dashed #DDCFAA}
+.pdp2 .pdp2-perks .pdp2-off>small{display:block;font-size:11.5px;line-height:1.45;color:#5C5866}
+
+/* the tiered bar: saving above, item count in the knot, the gradient runs behind */
+.pdp2-tier{position:relative;margin:8px 0 6px}
+.pdp2 .pdp2-tier ol{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);margin:0;padding:0;list-style:none}
+.pdp2 .pdp2-tier li{display:block;margin:0;padding:0;text-align:center}
+.pdp2 .pdp2-tier button{display:flex;flex-direction:column;align-items:center;gap:3px;width:100%;margin:0;padding:0;border:0;background:none;color:inherit;font-family:inherit;cursor:pointer}
+.pdp2 .pdp2-tier button b{font-size:12px;line-height:16px;color:#6C6877;white-space:nowrap}
+.pdp2 .pdp2-tier button i{display:grid;place-items:center;width:24px;height:24px;margin:0;border-radius:50%;border:2px solid #CFC2A0;background:#FFFDF6;color:#16151C;font-style:normal;font-size:11.5px;font-weight:800}
+.pdp2 .pdp2-tier button small{font-size:10.5px;color:#6C6877;white-space:nowrap}
+.pdp2 .pdp2-tier li.is-next button i{border-color:#E0115F;box-shadow:0 0 0 3px rgba(224,17,95,.16)}
+.pdp2 .pdp2-tier li.is-next button b{color:#C4104F}
+.pdp2 .pdp2-tier li.is-on button b{color:#16151C}
+.pdp2 .pdp2-tier li.is-on button i{border-color:#fff;background:linear-gradient(135deg,#E0115F,#FF8A3D);color:#fff;box-shadow:0 0 0 1px #FF5864}
+.pdp2-tier__rail{position:absolute;left:0;right:0;top:25px;height:8px;border-radius:99px;background:#EADFC7}
+.pdp2-tier__rail u{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D);transition:width .45s}
+
+/* the frozen bottom bar keeps its slim size: one line and a 5px bar cut into the four discount steps */
+.pdp2 .pdp2-bar .pdp2-bar__strip.is-ladder,.pdp2 .pdp2-bar.is-top .pdp2-bar__strip.is-ladder{display:block;max-width:1260px;margin:0 auto;padding:7px 10px 0}
+.pdp2 .pdp2-bar .pdp2-bar__strip.is-ladder::after{display:none}
+.pdp2 .pdp2-bar__strip.is-ladder p{margin:0;font-size:12.5px;line-height:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pdp2 .pdp2-bar__strip.is-ladder em{font-style:normal;color:#6EE7A0;font-weight:700}
+.pdp2 .pdp2-bar .pdp2-bar__strip.is-ladder b{color:#FFE34F}
+.pdp2-slim{position:relative;display:block;height:5px;margin-top:5px;border-radius:9px;background:rgba(244,239,230,.18);overflow:hidden}
+.pdp2-slim u{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#E0115F,#FD297B 35%,#FF5864 65%,#FF8A3D);transition:width .45s}
+.pdp2-slim i{position:absolute;top:0;width:3px;height:100%;margin-left:-1.5px;background:#16151C}
+@media (prefers-reduced-motion:reduce){.pdp2-slim u,.pdp2-tier__rail u,.pdp2-free__bar u{transition:none}}
+
+/* three packs or fewer (10 Dec 2026): all on screen at once, so the 10% one is never hidden behind a swipe */
+@media (max-width:989px){
+  .pdp2 .pdp2-buy .pdp2-packs.pdp2-rail:not(:has(>.pdp2-pack:nth-child(4))){grid-auto-columns:minmax(0,1fr);gap:8px;margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .pdp2 .pdp2-buy .pdp2-packs:not(:has(>.pdp2-pack:nth-child(4))) .pdp2-pack{border-radius:26px;padding-left:4px;padding-right:4px}
+}
+
+/* video library (10 Dec 2026): one compact row, replacing the oversized grid with a double-size first tile */
+.pdp2 .pdp2-lib .pdp2-lib__grid,.pdp2 .pdp2-lib .pdp2-lib__grid.is-filtered{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:4px}
+.pdp2 .pdp2-lib .pdp2-lib__grid::-webkit-scrollbar{display:none}
+.pdp2 .pdp2-lib .pdp2-lib__grid .pdp2-lib__item{display:block;flex:0 0 42%;max-width:180px;scroll-snap-align:start}
+.pdp2 .pdp2-lib .pdp2-lib__grid .pdp2-lib__item[hidden]{display:none}
+.pdp2 .pdp2-lib .pdp2-lib__grid .pdp2-lib__item .pdp2-lib__slot{aspect-ratio:4/5;flex:none;border-radius:14px}
+.pdp2 .pdp2-lib .pdp2-lib__slot i{width:38px;height:38px;margin:-19px 0 0 -19px}
+.pdp2 .pdp2-lib .pdp2-lib__slot i::after{left:15px;top:11px;border-width:8px 0 8px 12px}
+.pdp2 .pdp2-lib .pdp2-lib__slot span{font-size:8.5px;bottom:9px}
+.pdp2 .pdp2-lib .pdp2-lib__item figcaption{font-size:12.5px}
+.pdp2 .pdp2-lib__chips button{height:40px}
+.pdp2 .pdp2-buy .pdp2-packs .pdp2-pack .pdp2-pack__delivery{display:block;order:1;flex-basis:100%;margin:0 0 4px;padding:4px 6px;border-radius:8px;background:#F1EDFF;color:#3E2E8F;font-size:10.5px;font-weight:700;line-height:1.3;text-align:center}
+@media (min-width:990px){
+  .pdp2 .pdp2-lib .pdp2-lib__grid{gap:14px}
+  .pdp2 .pdp2-lib .pdp2-lib__grid .pdp2-lib__item{flex:0 0 calc((100% - 70px)/6);max-width:none}
+}

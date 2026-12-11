@@ -1,0 +1,50 @@
+/* The product window: the "Pairs well with" format, with the theme's Add to cart and Buy now. */
+.shopify-section-group-header-group:has(.habit-announcement){display:none!important}
+
+.hpc.hpc{display:flex;flex-direction:column;min-width:0;padding:0;gap:0;background:#fff;border:1px solid #E5DED2;border-radius:16px;overflow:hidden;box-shadow:0 10px 24px -20px rgba(22,21,28,.55);text-align:left;font-family:'Instrument Sans',sans-serif;color:#16151C}
+.hpc .hpc-img{position:relative;display:block;aspect-ratio:1/1;overflow:hidden;background:#EFE7DA;margin:0;border-radius:0}
+.hpc .hpc-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
+/* poster shots carry a big name along the bottom, which the card already says: frame the product instead */
+.hpc .hpc-img img[src*="Breathe_Well_Infusion"],.hpc .hpc-img img[src*="Golden_Turmeric_Latte"],.hpc .hpc-img img[src*="SoreThroatHerbal"],.hpc .hpc-img img[src*="BlueRoseInfusionAd"]{object-position:50% 30%;transform:scale(1.3);transform-origin:50% 30%}
+.hpc .hpc-band{position:absolute;left:0;right:0;bottom:0;background:rgba(22,21,28,.84);color:#fff;text-align:center;font:500 9.5px 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;padding:6px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpc .hpc-flag{position:absolute;left:7px;top:7px;z-index:1;font:700 10.5px 'Instrument Sans',sans-serif;font-style:normal;background:#16151C;color:#fff;border-radius:99px;padding:5px 9px}
+.hpc .hpc-body{flex:1;display:flex;flex-direction:column;gap:5px;padding:10px 10px 11px}
+.hpc .hpc-body p{margin:0}
+.hpc .hpc-body .hpc-pack{font:500 9.5px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#6A6673;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpc.hpc .hpc-name{font:700 14.5px/1.25 'Instrument Sans',sans-serif;letter-spacing:0;text-transform:none;margin:0;padding:0;min-height:0;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#16151C}
+.hpc .hpc-name a{display:inline;padding:0;color:inherit}
+.hpc .hpc-body .hpc-stars{font-size:12px;line-height:16px}
+.hpc .hpc-stars span{color:#E0A100;font-size:11.5px;letter-spacing:.5px}
+.hpc .hpc-body .hpc-price{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;min-height:24px}
+.hpc .hpc-price b{font:700 17px 'Instrument Sans',sans-serif}
+.hpc .hpc-price s{font-size:12px;color:#6A6673}
+.hpc .hpc-price em{font:600 9.5px 'DM Mono',monospace;font-style:normal;background:#FFE34F;border-radius:99px;padding:3px 7px;white-space:nowrap}
+.hpc .hpc-body .hpc-line{font-size:12.5px;line-height:1.35;color:#3C3946;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hpc .hpc-body .hpc-earn{font-size:11px;font-weight:600;color:#8A6A24}
+
+/* the theme's pair of buttons, stacked and finger sized */
+.hpc.hpc .cbtns{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto;padding-top:5px}
+.hpc.hpc .cbtns .btn{width:100%;min-height:40px;padding:0 8px;border-radius:999px;font:700 13px 'Instrument Sans',sans-serif;letter-spacing:0;text-transform:none;animation:none;box-shadow:none}
+.hpc.hpc .cbtns .btn-line{background:#fff;color:#16151C;border:1.5px solid #16151C}
+.hpc.hpc .cbtns .btn-ink{background:#16151C;color:#F4EFE6;border:1.5px solid #16151C}
+.hpc.hpc .cbtns .btn:disabled{opacity:.4;cursor:default}
+.hpc.hpc .habit-inline-cart{width:100%}
+.hpc.hpc .habit-inline-quantity:not([hidden]){width:100%;min-height:40px;border-radius:999px}
+
+.hpc-note{grid-column:1/-1;font-size:12px;color:#6A6673;text-align:right;margin:0 0 8px;padding:0 4px}
+.hpc-note span{font:500 8.5px/1 'DM Mono',monospace;letter-spacing:.08em;text-transform:uppercase;border:1px dashed #B4493F;color:#B4493F;border-radius:4px;padding:2px 4px;background:#fff}
+
+@media (min-width:990px){
+  .hpc .hpc-img{aspect-ratio:1/1}
+  .hpc .hpc-body{gap:7px;padding:14px 14px 15px}
+  .hpc .hpc-band{font-size:11px;padding:8px 6px}
+  .hpc.hpc .hpc-name{font-size:17px}
+  .hpc .hpc-body .hpc-stars{font-size:13.5px}
+  .hpc .hpc-price b{font-size:21px}
+  .hpc .hpc-price s{font-size:14px}
+  .hpc .hpc-price em{font-size:11px}
+  .hpc .hpc-body .hpc-line{font-size:14px}
+  .hpc .hpc-body .hpc-earn{font-size:12.5px}
+  .hpc.hpc .cbtns{grid-template-columns:1fr 1fr}
+  .hpc.hpc .cbtns .btn{min-height:44px;font-size:13.5px}
+}

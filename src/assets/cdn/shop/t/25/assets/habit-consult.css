@@ -1,0 +1,42 @@
+/* Dr. Aneet consultation (hvip-): a compact invitation card in ink and gold, cousin of the HABIT Club card. */
+.hvip{padding:24px 16px;font-family:'Instrument Sans',sans-serif}
+.hvip-card{position:relative;display:grid;grid-template-columns:260px minmax(0,1fr);max-width:880px;margin:0 auto;border-radius:28px;overflow:hidden;background:radial-gradient(75% 90% at 100% 0%,#3C3452 0%,#201E2A 45%,#16151C 100%);color:#F4EFE6;box-shadow:0 26px 44px -30px rgba(22,21,28,.75)}
+.hvip-card::before{content:"";position:absolute;inset:7px;z-index:2;border:1px solid rgba(227,199,126,.45);border-radius:22px;pointer-events:none}
+.hvip-card::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-30%;width:16%;background:linear-gradient(90deg,transparent,rgba(255,236,180,.13),transparent);transform:rotate(18deg);animation:hvip-sheen 7s ease-in-out infinite;pointer-events:none}
+.hvip-photo{position:relative;margin:0;min-height:290px}
+.hvip .hvip-photo img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;object-fit:cover;object-position:46% 14%}
+.hvip-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(22,21,28,.85)),linear-gradient(90deg,transparent 76%,#1C1B24)}
+.hvip-photo figcaption{position:absolute;left:22px;bottom:18px;z-index:1}
+.hvip-photo figcaption b{display:block;font:400 28px/1 'Allura',cursive;color:#F4DC9C}
+.hvip-photo figcaption span{display:block;margin-top:4px;font:500 9.5px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#E9E4D9}
+.hvip-seal{position:absolute;top:17px;left:17px;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#FBEAB4,#D6AE55);color:#16151C;font-style:normal;font-weight:800;font-size:10px;line-height:1.1;box-shadow:0 8px 18px -8px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,255,255,.4)}
+.hvip-seal b{font:900 10px 'Unbounded',sans-serif;text-transform:uppercase}
+.hvip-body{position:relative;z-index:3;align-self:center;padding:26px 30px 24px 20px;text-align:left}
+.hvip .hvip-kicker{margin:0 0 8px;font:500 10px 'DM Mono',monospace;letter-spacing:.2em;text-transform:uppercase;color:#E3C77E}
+.hvip-kicker i{font-style:normal}
+.hvip .hvip-body h2{margin:0 0 8px;font:900 clamp(20px,2.3vw,26px)/1.2 'Unbounded',sans-serif;letter-spacing:-.02em;color:#fff;text-transform:none}
+.hvip h2 em{font-style:normal;background:linear-gradient(100deg,#FBEAB4,#D6AE55);-webkit-background-clip:text;background-clip:text;color:#E3C77E;-webkit-text-fill-color:transparent}
+.hvip .hvip-lead{margin:0 0 14px;font-size:14px;line-height:1.45;color:#CBC6D6}
+.hvip .hvip-q,.hvip .hvip-note{display:none}
+.hvip-topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.hvip .hvip-topics button{min-height:34px;margin:0;padding:0 12px;border:1px solid rgba(227,199,126,.42);border-radius:99px;background:rgba(255,255,255,.04);color:#EDE8DC;font:600 12.5px 'Instrument Sans',sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.hvip .hvip-topics button:active{transform:scale(.96)}
+.hvip .hvip-topics button[aria-pressed=true]{background:#E9CB82;border-color:transparent;color:#16151C;-webkit-text-fill-color:#16151C}
+.hvip .hvip-wa{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 24px;border-radius:99px;background:linear-gradient(135deg,#FBEAB4,#D6AE55);color:#16151C;font-size:15px;font-weight:800;text-decoration:none;box-shadow:0 12px 28px -14px rgba(227,199,126,.95);transition:transform .15s,box-shadow .25s}
+.hvip .hvip-wa:hover{color:#16151C;transform:translateY(-2px);box-shadow:0 16px 34px -14px rgba(227,199,126,1)}
+.hvip :is(button,a):focus-visible{outline:3px solid #7B5CFF;outline-offset:2px}
+@keyframes hvip-sheen{0%,55%{left:-30%}100%{left:125%}}
+@media (max-width:760px){
+  .hvip{padding:18px 12px}
+  .hvip-card{grid-template-columns:minmax(0,1fr);border-radius:24px}
+  .hvip-card::before{border-radius:18px}
+  .hvip-photo{min-height:0;height:170px}
+  .hvip .hvip-photo img{object-position:50% 16%}
+  .hvip-photo::after{background:linear-gradient(180deg,transparent 45%,#1C1B24 98%)}
+  .hvip-photo figcaption{left:20px;bottom:4px}
+  .hvip-body{min-width:0;padding:12px 18px 20px}
+  .hvip-topics{flex-wrap:nowrap;overflow-x:auto;margin-right:-18px;padding-right:18px;scrollbar-width:none}
+  .hvip .hvip-topics button{flex:none;min-height:40px}
+  .hvip .hvip-wa{width:100%;padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){.hvip-card::after{display:none}.hvip .hvip-wa{transition:none}}
