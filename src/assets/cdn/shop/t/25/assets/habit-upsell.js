@@ -374,7 +374,7 @@
       const now = levelOf(cart);
       const up = level !== null && now > level;
       level = now;
-      if (up) setTimeout(() => party(now), 450); /* let the bar fill first */
+      if (up) setTimeout(() => settled(() => party(now === 1 ? "Free delivery unlocked" : `${tiers[now - 2][1]}% OFF unlocked`)), 450); /* let the bar fill first */
     })
     .catch(() => {});
   const soon = (ms) => { clearTimeout(wait); wait = setTimeout(check, ms); };
@@ -389,10 +389,23 @@
     ".pdp2-bar", ".hfb", ".hfw", ".hv5-mini", ".hbx-bar, .hrc-bar, .hsb-bar"]
     .map((s) => [...document.querySelectorAll(s)].find(onScreen)).find(Boolean);
 
-  function party(now) {
-    const el = target();
+  /* the add-on pop-up may still be on its way up: hold the celebration until it has landed */
+  function settled(go, tries = 25, last = null, none = 0) {
+    const panel = document.querySelector(".hup.is-open .hup-sheet");
+    const top = panel ? Math.round(panel.getBoundingClientRect().top) : null;
+    const landed = panel && top === last && top < innerHeight - 120;
+    if (tries <= 0 || landed || none >= 4) return go();
+    setTimeout(() => settled(go, tries - 1, top, panel ? 0 : none + 1), 140);
+  }
+
+  const laptop = window.matchMedia("(min-width:860px)");
+  let lastWon = "", lastAt = 0;
+  function party(won, from) {
+    if (won === lastWon && Date.now() - lastAt < 2500) return;
+    lastWon = won; lastAt = Date.now();
+    const wide = laptop.matches;
+    const el = from || target();
     const r = el ? el.getBoundingClientRect() : { left: 20, width: innerWidth - 40, top: innerHeight - 90, height: 70 };
-    const won = now === 1 ? "Free delivery unlocked" : `${tiers[now - 2][1]}% OFF unlocked`;
     const made = [];
     const add = (tag, name) => { const node = document.createElement(tag); node.className = name; node.setAttribute("aria-hidden", "true"); document.body.append(node); made.push(node); return node; };
     if (el) {
@@ -401,11 +414,19 @@
     }
     const chip = add("div", "hms-chip");
     chip.textContent = `🎉 ${won}`;
-    chip.style.bottom = `${Math.max(12, Math.min(innerHeight - 60, innerHeight - r.top + 12))}px`;
+    /* on laptops the message sits above the whole pop-up or side cart, not on top of its words */
+    const panel = wide && el && el.closest(".hup-sheet");
+    const edge = panel ? panel.getBoundingClientRect().top : r.top;
+    chip.style.bottom = `${Math.max(12, Math.min(innerHeight - (wide ? 84 : 60), innerHeight - edge + 12))}px`;
+    if (wide) {
+      chip.classList.add("hms-chip--wide");
+      chip.style.left = `${Math.max(190, Math.min(innerWidth - 190, r.left + r.width / 2))}px`;
+    }
     chip.setAttribute("role", "status");
     chip.removeAttribute("aria-hidden");
     if (!calm) {
       const colours = ["#FF5A4E", "#7B5CFF", "#FFE34F", "#4ADE80", "#FD297B"];
+      if (wide) cannons(add, colours);
       for (let n = 0; n < 60; n++) {
         const bit = add("i", "hms-bit");
         const x = r.left + r.width * (.12 + .76 * Math.random());
@@ -423,6 +444,48 @@
     if (navigator.vibrate && navigator.userActivation && navigator.userActivation.hasBeenActive) navigator.vibrate([14, 40, 24]);
     setTimeout(() => made.forEach((node) => node.remove()), 2500);
   }
+
+  /* laptops have room for two bursts from the bottom corners as well */
+  function cannons(add, colours) {
+    for (let n = 0; n < 70; n++) {
+      const side = n % 2 ? 1 : -1;
+      const bit = add("i", "hms-bit hms-bit--big");
+      bit.style.left = side < 0 ? "0px" : `${innerWidth}px`;
+      bit.style.top = `${innerHeight - 20}px`;
+      bit.style.background = colours[n % colours.length];
+      const x = -side * innerWidth * (.06 + .38 * Math.random()), rise = innerHeight * (.35 + .5 * Math.random()), turn = (Math.random() - .5) * 1400;
+      if (bit.animate) bit.animate([
+        { transform: "translate(0,0) rotate(0)", opacity: 1, easing: "cubic-bezier(.1,.7,.4,1)" },
+        { transform: `translate(${x * .8}px,${-rise}px) rotate(${turn * .5}deg)`, opacity: 1, offset: .45, easing: "cubic-bezier(.5,0,.8,.6)" },
+        { transform: `translate(${x}px,${-rise * .15}px) rotate(${turn}deg)`, opacity: 0 },
+      ], { duration: 1700 + Math.random() * 600, fill: "both" });
+    }
+  }
+
+  /* bars that fill before anything is in the cart: the product page's pack choice (laptop), and the
+     hamper, subscription and recipe builders. Compare each bar just before and just after a click. */
+  const BARS = ".pdp2-goals .pdp2-tier, [data-meter]";
+  const reached = () => {
+    const found = [...document.querySelectorAll(BARS)].map((el) => ({ el, on: [...el.querySelectorAll("li.is-on")] }));
+    return found.sort((a, b) => onScreen(b.el) - onScreen(a.el) || b.on.length - a.on.length)[0] || null;
+  };
+  document.addEventListener("click", (event) => {
+    const t = event.target.closest ? event.target : null;
+    if (!t || t.closest(".hup, #HabitCartDrawer")) return;
+    const onProduct = document.querySelector(".pdp2-goals");
+    if (onProduct && !(laptop.matches && t.closest("[data-pack], [data-tier]"))) return;
+    const was = reached();
+    if (!was) return;
+    const had = was.on.length;
+    setTimeout(() => {
+      const is = reached();
+      if (!is || is.on.length <= had || document.querySelector(".hup.is-open")) return;
+      const step = is.on[is.on.length - 1];
+      const words = /\d+% ?off/i.exec(step.textContent);
+      const name = words ? words[0].toUpperCase() : (step.querySelector("b, strong") || step).textContent.replace(/✓/g, "").trim();
+      party(`${name} unlocked`, onScreen(is.el) ? is.el : undefined);
+    }, 350);
+  }, true);
 
   const before = window.fetch;
   window.fetch = function (input, options) {

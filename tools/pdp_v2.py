@@ -348,7 +348,7 @@ def build(handle, cfg, products):
     <div class="pdp2-rating"><span class="pdp2-stars">★★★★★</span><b>{cfg["rating"][0]}</b><a href="#pdp2-reviews" style="color:inherit">({cfg["rating"][1]} reviews)</a>{sample()}<span class="pdp2-pill">{esc(cfg["badge"])}</span></div>
     <div class="pdp2-intro">
       <h1>{esc(title)}</h1>
-      <div class="pdp2-price"><b></b><s></s><em hidden></em><small>incl. of all taxes{" · MRP " + sample() if any(v.get("demo_mrp") for v in p["variants"]) else ""}</small></div>
+      <div class="pdp2-price"><s></s><em hidden></em><b></b><small>incl. of all taxes{" · MRP " + sample() if any(v.get("demo_mrp") for v in p["variants"]) else ""}</small></div>
       <div class="pdp2-intro__sub">{esc(cfg["sub"])}</div>
     </div>
     <p class="pdp2-problem"><i></i>{esc(cfg["oneliner"])}</p>
@@ -380,8 +380,10 @@ def build(handle, cfg, products):
 <script type="application/json" id="pdp2-data">{json.dumps(data)}</script>'''
 
     jump = ('<nav class="pdp2-jump" aria-label="On this page"><div class="pdp2-rail">'
-            '<a href="#pdp2-ingredients">Ingredients</a><a href="#pdp2-why">Why it works</a><a href="#pdp2-truth">Nutrition</a>'
-            '<a href="#pdp2-lineup">Daily lineup</a><a href="#pdp2-reviews">Reviews</a><a href="#pdp2-faq">FAQs</a><a href="#pdp2-library">Videos</a></div></nav>')
+            + "".join(f'<a href="#pdp2-{i}"><span class="is-long">{long}</span><span class="is-short">{short}</span></a>' for i, long, short in (
+                ("why", "Why it works", "Why"), ("truth", "Ingredients &amp; nutrition", "Inside"), ("lineup", "Daily lineup", "Lineup"),
+                ("reviews", "Reviews", "Reviews"), ("faq", "FAQs", "FAQs"), ("library", "Videos", "Videos")))
+            + '</div></nav>')
 
     # ---- ready-made hampers, each card opens that hamper's own page (AOV) --------------------
     from hamper_band import pdp_section  # imported here: gifting_v2 itself imports this module
@@ -414,12 +416,10 @@ def build(handle, cfg, products):
   <div class="pdp2-acc">{acc("Get to know it", know, True)}{acc("What to expect", expect)}{acc("How to have it", how)}{acc("Make the most of it", most) if most else ""}{acc("Full ingredient list", full, id_="pdp2-ingredients-full")}{acc("Nutrition", nut) if nut else ""}</div>
 </section>'''
 
-    # phones only (Sereko): Benefits and Ingredients open, after the Add to cart button
-    what = "bottle" if cfg.get("kanji") else "cup"
+    # phones only (Sereko): Benefits open, after the Add to cart button
     glance = ('<div class="pdp2-glance"><details open><summary>Benefits</summary><ul class="pdp2-glance__ben">'
               + "".join(f"<li><i>✓</i><span>{esc(h)}</span></li>" for h, _ in x["benefits"][:5])
-              + f'</ul></details><details open><summary>Inside every {what} · {len(x["ingredients"])} ingredients</summary>'
-              f'<div class="pdp2-glance__ing">{B.ingredient_cards(x)}</div></details></div>')
+              + '</ul></details></div>')
     # phones only (Sereko): a short description above the tablets, and a "For:" line under them
     forline = "<b>For:</b>" + "".join(f"<span>{esc(t)}</span>" for t in cfg.get("for_short", cfg["made_for"][:3]))
     hero = hero.replace('<div class="pdp2-tags">', f'<p class="pdp2-desc">{esc(x["tagline"])}</p>\n    <p class="pdp2-for">{forline}</p>\n    <div class="pdp2-tags">', 1)
@@ -456,16 +456,6 @@ def build(handle, cfg, products):
   {panel("am", cfg["am"])}{panel("pm", cfg["pm"])}
 </section>'''
 
-    # ---- inside every cup ---------------------------------------------------------------------
-    cards = "".join(
-        f'<article class="pdp2-ing"><div class="pdp2-ing__icon"><img src="{img}" alt="" loading="lazy"></div>'
-        f'<div class="pdp2-ing__tags">{"".join(f"<span>{esc(t)}</span>" for t in ING_TAGS.get(n.lower(), ["Whole ingredient"]))}</div>'
-        f'<b>{esc(n)}</b><p>{esc(d)}</p></article>' for img, n, d in x["ingredients"])
-    inside = f'''<section class="pdp2-sec" id="pdp2-ingredients" {style}>
-  <div class="pdp2-sec__head"><div><span class="mono">Inside every {"bottle" if cfg.get("kanji") else "cup"}</span><h2>{len(x["ingredients"])} real ingredients. All on the front.</h2></div><a href="#" data-pdp2-open="pdp2-ingredients-full">View all →</a></div>
-  <div class="pdp2-rail">{cards}</div>
-</section>'''
-
     # ---- straight from our chats: screenshots the owner drops into review-screenshots/ ------------
     shots = screenshots("kanji" if cfg.get("kanji") else handle if cfg.get("generic") else "golden-elixir")
     if shots:
@@ -488,7 +478,6 @@ def build(handle, cfg, products):
 </section>'''
 
     steps = B.lineup(P, handle, style, local_img)
-    inside = B.ingredients(x, cfg, style, local_img)
     truth = B.truth(x, cfg, style)
     notin = B.notin(handle, cfg, style, title)
     revs = B.reviews(cfg, style)
@@ -510,7 +499,7 @@ def build(handle, cfg, products):
 </div>'''
     return {
         "pdp2-hero": hero, "pdp2-jump": jump, "pdp2-routine": routine, "pdp2-videos": videos,
-        "pdp2-breakdown": breakdown, "pdp2-why": why, "pdp2-steps": steps, "pdp2-inside": inside,
+        "pdp2-breakdown": breakdown, "pdp2-why": why, "pdp2-steps": steps,
         "pdp2-dms": dms, "pdp2-faq": faq, "pdp2-bar": bar,
         "pdp2-truth": truth, "pdp2-notin": notin, "pdp2-reviews": revs,
         "pdp2-wall": wall, "pdp2-library": library,
@@ -518,7 +507,7 @@ def build(handle, cfg, products):
 
 
 ORDER = ["pdp2-hero", "value-scroller", "pdp2-jump",
-         "pdp2-inside", "pdp2-why", "pdp2-truth", "pdp2-notin", "pdp2-steps", "pdp2-dms", "pdp2-reviews",
+         "pdp2-why", "pdp2-truth", "pdp2-notin", "pdp2-steps", "pdp2-dms", "pdp2-reviews",
          "pdp2-faq", "pdp2-wall", "pdp2-library", "people-also", "pdp2-bar"]
 
 

@@ -129,6 +129,8 @@
 .hms-shine::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-45%;width:40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:hms-sweep .85s ease-in-out .1s 2}
 .hms-chip{position:fixed;z-index:2147483001;pointer-events:none;left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:99px;background:#FFE34F;color:#16151C;font:800 13.5px/1.2 'Instrument Sans',sans-serif;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(22,21,28,.6);animation:hms-chip 2.4s cubic-bezier(.3,1.4,.5,1) forwards}
 .hms-bit{position:fixed;z-index:2147483002;pointer-events:none;width:7px;height:11px;margin:-5px 0 0 -3px;border-radius:2px}
+.hms-chip--wide{padding:16px 28px;font-size:21px;box-shadow:0 0 0 5px rgba(255,227,79,.25),0 22px 44px -14px rgba(22,21,28,.65)}
+.hms-bit--big{width:10px;height:15px}
 @keyframes hms-sweep{to{left:125%}}
 @keyframes hms-glow{0%{opacity:0}12%,70%{opacity:1}100%{opacity:0}}
 @keyframes hms-chip{0%{opacity:0;margin-bottom:-14px}14%,80%{opacity:1;margin-bottom:0}100%{opacity:0;margin-bottom:8px}}

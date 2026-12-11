@@ -222,3 +222,21 @@
 .hclub-kick .hclub-lock img{height:20px}
 .hclub-kick .hclub-lock b{font:400 17px/1 'Unbounded',sans-serif;letter-spacing:.22em}
 .hc-hello .hclub-kick{justify-content:flex-start;margin-bottom:6px}
+
+/* phone header: menu and search on the left, account and cart on the right, so the logo is truly centred */
+@media (max-width:1023px){
+  .hdr .wrap{display:grid;grid-template-columns:42px 42px minmax(0,1fr) 42px 42px;gap:6px;align-items:center}
+  .hdr .hdr-r{display:contents}
+  .hdr .hdr-r>shopify-store{position:absolute;width:0;height:0;overflow:hidden}
+  .hdr .wrap>.burger,.hdr .wrap>.logo,.hdr .hdr-r>[data-habit-search-open],.hdr .hdr-r>.habit-header-account,.hdr .hdr-r>[data-habit-cart-open]{grid-row:1;justify-self:center}
+  .hdr .wrap>.burger{grid-column:1}
+  .hdr .hdr-r>[data-habit-search-open]{grid-column:2}
+  .hdr .wrap>.logo{grid-column:3}
+  .hdr .hdr-r>.habit-header-account{grid-column:4}
+  .hdr .hdr-r>[data-habit-cart-open]{grid-column:5}
+  .hdr .wrap .icon-btn{width:42px;height:42px;min-width:0}
+}
+@media (max-width:359px){
+  .hdr .wrap{grid-template-columns:38px 38px minmax(0,1fr) 38px 38px;gap:3px}
+  .hdr .wrap .icon-btn{width:38px;height:38px}
+}

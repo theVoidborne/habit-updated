@@ -67,6 +67,8 @@ COLOURS = [
     ("rose", "#E0577F"), ("butterfly", "#3E5BD8"), ("hibiscus", "#C2185B"), ("kesar", "#E05A1C"),
     ("saffron", "#E05A1C"), ("elaichi", "#7FA650"), ("cardamom", "#7FA650"), ("tulsi", "#4C8A4F"),
     ("liquorice", "#8A5A35"), ("mulethi", "#8A5A35"), ("clove", "#5D3A2A"), ("milk", "#E8DCC4"),
+    ("besan", "#D9B25A"), ("ghee", "#EDBE3C"), ("khandsari", "#9C6232"), ("soybean", "#DDA94A"), ("almond", "#B0683C"),
+    ("pumpkin", "#5F8F52"), ("peanut", "#CF8E4E"), ("mishri", "#E0BC7C"), ("licorice", "#8A5A35"), ("nigella", "#3A3742"),
 ]
 FALLBACK = ["#7B5CFF", "#FF5A4E", "#E8C400", "#1F8A4C", "#3E5BD8", "#C2185B"]
 
@@ -85,62 +87,21 @@ def darker(hex_, f=0.72):
     return "#%02X%02X%02X" % (int(r * f), int(g * f), int(b * f))
 
 
-def stack_svg(names):
-    """A glass with one layer per ingredient and a coloured label on a leader line (The Whole Truth)."""
-    n = len(names)
-    lh = 30 if n <= 6 else 22
-    top, x0, x1 = 24, 10, 104          # glass from x0..x1 (leaves room for the longest label)
-    h = n * lh
+def stack(names):
+    """A glass with one layer per ingredient; beside each layer, a small bowl of it and its name."""
+    from ingredient_pics import pictures
     rows = []
     for i, name in enumerate(names):
-        y = top + i * lh
         c = colour(name, i)
-        ly = y + lh / 2
-        rows.append(
-            f'<rect class="pdp2-stack__layer" style="--d:{i * 90}ms" x="{x0 + 3}" y="{y}" width="{x1 - x0 - 6}" height="{lh + .5}" fill="{c}"/>'
-            f'<line x1="{x1 + 6}" y1="{ly}" x2="{x1 + 26}" y2="{ly}" stroke="{c}" stroke-width="2.5" stroke-linecap="round"/>'
-            f'<text x="{x1 + 32}" y="{ly + 5}" fill="{darker(c) if c not in ("#3E3A36", "#5A3424", "#7A4527") else c}">{esc(name.upper())}</text>'
-        )
-    H = top + h + 22
-    return (
-        f'<svg class="pdp2-stack__svg" viewBox="0 0 360 {H}" role="img" aria-label="{esc(", ".join(names))}">'
-        + "".join(rows)
-        + f'<path d="M{x0} 10 L{x0} {top + h + 6} Q{x0} {top + h + 16} {x0 + 10} {top + h + 16} L{x1 - 10} {top + h + 16} Q{x1} {top + h + 16} {x1} {top + h + 6} L{x1} 10" '
-          f'fill="rgba(255,255,255,.18)" stroke="#16151C" stroke-width="3" stroke-linejoin="round"/>'
-        + f'<path d="M{x0 + 10} 30 L{x0 + 10} {top + h - 6}" stroke="rgba(255,255,255,.65)" stroke-width="5" stroke-linecap="round"/>'
-        + "</svg>"
-    )
+        ink = c if c in ("#3E3A36", "#5A3424", "#7A4527") else darker(c, .62)
+        pics = pictures(name)
+        bowl = f'<span class="pdp2-bowl{" is-pair" if len(pics) > 1 else ""}" aria-hidden="true">{"".join(pics)}</span>' if pics else '<span class="pdp2-bowl" aria-hidden="true"></span>'
+        rows.append(f'<li style="--c:{c};--ink:{ink};--d:{i * 90}ms"><i class="pdp2-cup__layer" aria-hidden="true"></i>'
+                    f'<u class="pdp2-cup__line" aria-hidden="true"></u>{bowl}<b>{esc(name)}</b></li>')
+    return f'<ol class="pdp2-cup{" is-tall" if len(names) > 7 else ""}">{"".join(rows)}</ol>'
 
 
 # ---------------------------------------------------------------------------------------------
-def ingredient_cards(x):
-    """One card per ingredient: name, line, picture with pill tags."""
-    from pdp_v2 import ING_TAGS  # noqa: circular-safe (called at build time)
-    seen, cards = set(), []
-    for i, (img, n, d) in enumerate(x["ingredients"]):
-        c = colour(n, i)
-        dup = img in seen or ("cocoa" in img and "cocoa" not in n.lower())
-        seen.add(img)
-        pic = (f'<img src="{img}" alt="" loading="lazy">' if not dup else
-               f'<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="34" fill="{c}"/><circle cx="48" cy="48" r="9" fill="rgba(255,255,255,.35)"/></svg>{sample()}')
-        tags = "".join(f"<span>{esc(t)}</span>" for t in ING_TAGS.get(n.lower(), ["Whole ingredient"]))
-        cards.append(
-            f'<article class="pdp2-ing2"><h3 style="color:{darker(c, .8)}">{esc(n)}</h3><p>{esc(d)}</p>'
-            f'<div class="pdp2-ing2__pic" style="--c:{c}">{pic}<div class="pdp2-ing2__tags">{tags}</div></div></article>')
-    return "".join(cards)
-
-
-def ingredients(x, cfg, style, local_img):
-    """d'you 'Inside every drop': heading block + rail of ingredient cards."""
-    what = "bottle" if cfg.get("kanji") else "cup"
-    return f'''<section class="pdp2-sec pdp2-ingsec" id="pdp2-ingredients" {style}>
-  <div class="pdp2-ingsec__head"><span class="mono">Inside every {what}</span>
-    <h2>Powered by {len(x["ingredients"])} <em>whole</em> ingredients.</h2>
-    <a href="#pdp2-truth" class="pdp2-btn-line">View all ingredients</a></div>
-  <div class="pdp2-rail pdp2-ingsec__rail">{ingredient_cards(x)}</div>
-</section>'''
-
-
 def truth(x, cfg, style):
     """The Whole Truth: 'N ingredients only', a layered cup, then nutrition per serve as tiles."""
     names = [n for _, n, _ in x["ingredients"]]
@@ -167,8 +128,8 @@ def truth(x, cfg, style):
   <div class="pdp2-truth__head"><h2>{len(names)} ingredients only!</h2><p>Let's break it down, {what} by {what}.</p></div>
   <div class="pdp2-truth__grid">
     <div class="pdp2-truth__ing">
-      <div class="pdp2-stack" data-pdp2-reveal>{stack_svg(names)}</div>
-      <p class="pdp2-truth__list"><b>Full list:</b> {esc(", ".join(names))}. That's it. Nothing else goes in.</p>
+      <div class="pdp2-stack" data-pdp2-reveal>{stack(names)}</div>
+      <p class="pdp2-truth__list"><b>That's the full list.</b> Nothing else goes in.</p>
     </div>
     {table}
   </div>

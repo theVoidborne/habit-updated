@@ -72,7 +72,7 @@ def pdp_section(title, style=""):
   {CSS}
   <div class="pdp2-sec__head"><div><span class="mono">Ready-made kits</span><h2>Get it in a hamper.</h2></div></div>
   <div class="hhb-rail">{cards}</div>
-  <a class="hhb-all" href="/pages/hamper/#hbx-start">See all hampers →</a>
+  <a class="hhb-all" href="/pages/hamper/#hbx-box">Make your own kit →</a>
 </section>'''
 
 
