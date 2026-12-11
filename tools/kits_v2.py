@@ -64,6 +64,15 @@ KITS = [
       [("After lunch", "elixirjar"), ("Night", "latte")]),
 ]
 
+# the boxes offered in the empty side cart (habit-emptycart.js): they get a page each,
+# but stay out of the kit grids
+BOXES = [
+    K("full-day", "The Full Day", "Unlocks everything", "gold", ["elixir", "hib", "kanji"], "A warm cup, a ruby one and a gut shot: your whole day.",
+      [("Morning", "elixir"), ("Afternoon", "hib"), ("4 pm", "kanji")]),
+    K("warm-and-gut", "Warm + Gut", "Two habits", "coral", ["elixir", "kanji"], "Turmeric in the morning, Kanji for the gut.",
+      [("Morning", "elixir"), ("4 pm", "kanji")]),
+]
+
 
 def catalogue():
     P = products()
@@ -191,18 +200,22 @@ def hamper_section():
 def product_strip(html):
     """Product pages: arriving from a kit shows the way back to it."""
     C = catalogue()
-    kits = {k["slug"]: {"name": k["name"], "price": rupees(sums(C, k)[1]), "off": sums(C, k)[2], "count": len(k["items"])} for k in KITS}
+    kits = {k["slug"]: {"name": k["name"], "price": rupees(sums(C, k)[1]), "off": sums(C, k)[2], "count": len(k["items"])} for k in KITS + BOXES}
     tags = (f'<link href="{ASSET}habit-kits.css" rel="stylesheet" type="text/css" />\n'
             f'<script>window.HABIT_KITS={json.dumps(kits)}</script>\n<script src="{ASSET}habit-kits.js" defer></script>\n')
     return html.replace("</body>", tags + "</body>", 1)
 
 
-def main():
+def pages(kits):
     C = catalogue()
-    for k in KITS:
+    for k in kits:
         folder = os.path.join(KITS_DIR, k["slug"])
         prepare(folder, k["name"], f"/pages/kits/{k['slug']}")
         write_page(folder, {"kt_page": pdp(C, k)}, ["kt_page"], "kit " + k["slug"], styles=STYLES, scripts=SCRIPTS)
+
+
+def main():
+    pages(KITS + BOXES)
     stale = os.path.join(ROOT, "src", "data", "kit-products.json")  # stand-in kit products of the first version
     if os.path.exists(stale):
         os.remove(stale)

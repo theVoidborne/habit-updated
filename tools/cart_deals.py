@@ -87,7 +87,8 @@ def tags(page, html):
     rules = points_rules.script()  # always the current rules, even on pages generated earlier
     if "habit-points.js" not in html:
         names += ["habit-points.css", "habit-points.js"]
-    names += ["habit-clubcart.js", "habit-cartlite.css", "habit-cartlite.js"]  # cartlite goes last: it rearranges the rest
+    names += ["habit-clubcart.js", "habit-cartlite.css", "habit-cartlite.js"]  # cartlite rearranges the rest
+    names += ["habit-emptycart.css", "habit-emptycart.js"]  # the empty cart's shop window; needs cartlite's Club promo
     if has_floatbar(page):
         names += ["habit-floatbar.css", "habit-floatbar.js", "habit-floatbar-wide.css", "habit-floatbar-wide.js"]
     out = [f"<script>window.HABIT_CART={cfg};{SHIP_VALUE}</script>", rules]

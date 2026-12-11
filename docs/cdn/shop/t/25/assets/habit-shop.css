@@ -1,0 +1,37 @@
+/* Shop all (hsp-): three range tiles, then the products grouped under their range. */
+.hsp-nav{position:sticky;top:0;z-index:20;margin:0 -8px;padding:8px;background:var(--ivory,#F4EFE6)}
+.hsp-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hsp-nav .hsp-tile{--c:#7B5CFF;--on:#fff;display:flex;align-items:center;gap:12px;min-width:0;margin:0;padding:8px 16px 8px 8px;border:1.5px solid #E2DACB;border-radius:99px;background:#fff;color:#16151C;text-align:left;font-family:'Instrument Sans',system-ui,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,opacity .2s}
+.hsp-nav .hsp-tile.is-stir{--c:#FFE34F;--on:#16151C}
+.hsp-nav .hsp-tile.is-pour{--c:#FF5A4E;--on:#16151C}
+.hsp-tile img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--c)}
+.hsp-tile>span{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.hsp-tile b{font:800 17px/1.2 'Unbounded','Instrument Sans',sans-serif;letter-spacing:-.02em}
+.hsp-tile small{font-size:12.5px;opacity:.7;white-space:nowrap}
+.hsp-nav .hsp-tile:hover{border-color:var(--c)}
+.hsp-nav .hsp-tile[aria-pressed=true]{background:var(--c);border-color:var(--c);color:var(--on)}
+.hsp-nav .hsp-tile[aria-pressed=true] img{box-shadow:0 0 0 2px #fff}
+.hsp-nav.has-pick .hsp-tile[aria-pressed=false]{opacity:.65}
+.hsp-nav .hsp-tile:focus-visible{outline:2px solid #16151C;outline-offset:2px}
+
+.hsp-status{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px;margin:6px 0 0;font-size:13.5px;color:#5E5A68}
+.hsp-status button{min-height:32px;margin:0;padding:0 14px;border:1.5px solid #16151C;border-radius:99px;background:none;color:#16151C;font:700 12.5px 'Instrument Sans',sans-serif;cursor:pointer}
+.hsp-status button[hidden]{display:none}
+
+.hsp-head{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:14px 0 -4px;padding:0 0 9px;border-bottom:3px solid #7B5CFF}
+.hsp-head.is-stir{border-color:#FFE34F}
+.hsp-head.is-pour{border-color:#FF5A4E}
+.hsp-head h2{margin:0;font-size:22px;line-height:1.2}
+.hsp-head span{font-size:13.5px;color:#5E5A68}
+.hsp-head[hidden],.grid article[data-range][hidden]{display:none!important}
+
+@media (max-width:640px){
+  .hsp-nav{margin:0 -6px;padding:8px 6px}
+  .hsp-tiles{gap:6px}
+  .hsp-nav .hsp-tile{flex-direction:column;gap:7px;padding:10px 4px 8px;border-radius:18px;text-align:center}
+  .hsp-tile>span{align-items:center}
+  .hsp-tile img{width:48px;height:48px}
+  .hsp-tile b{font-size:14.5px}
+  .hsp-tile small{font-size:11.5px}
+  .hsp-head h2{font-size:19px}
+}

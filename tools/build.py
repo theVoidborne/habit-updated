@@ -17,6 +17,7 @@ import cart_deals
 import kits_v2
 import menu_v2
 import pdp_packs
+import shop_v2
 import upsell
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -64,6 +65,7 @@ def main():
 
         html = SLOT.sub(fill, open(os.path.join(d, "layout.html"), encoding="utf-8").read())
         html = menu_v2.apply(cards_v2.apply(html))
+        html = shop_v2.apply(html, page.replace(os.sep, "/"))
         if page.startswith("products"):
             html = pdp_packs.apply(kits_v2.product_strip(html), page.replace(os.sep, "/"))
         html = upsell.apply(cart_deals.free_shipping(html), page.replace(os.sep, "/"))
