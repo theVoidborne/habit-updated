@@ -5,6 +5,7 @@
 GitHub Pages serves the repo under /habit-updated/ and has no server, so this
 adds that folder to every site address and swaps tools/serve.py for pages_shim.js.
 """
+import hashlib
 import json
 import os
 import re
@@ -51,6 +52,20 @@ def write(text, *parts):
         f.write(text)
 
 
+OURS = re.compile(r'((?:href|src)="%s/(cdn/[^"?]*?/habit-[\w-]+\.(?:css|js)))"' % re.escape(BASE))
+
+
+def stamp(html):
+    """Put each file's fingerprint on its address, so browsers fetch it again as soon as it changes."""
+    def mark(m):
+        path = os.path.join(OUT, m.group(2))
+        if not os.path.exists(path):
+            return m.group(0)
+        with open(path, "rb") as f:
+            return f'{m.group(1)}?v={hashlib.md5(f.read()).hexdigest()[:8]}"'
+    return OURS.sub(mark, html)
+
+
 def main():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -78,6 +93,13 @@ def main():
                 text = text.replace("<head>", f'<head>\n<script src="{BASE}/cdn/pages-shim.js"></script>', 1)
                 count += 1
             write(text, path)
+
+    # after every file has its final content
+    for folder, _, files in os.walk(OUT):
+        for name in files:
+            if name.endswith(".html"):
+                path = os.path.join(folder, name)
+                write(stamp(read(path)), path)
 
     write(NOTICE % "Checkout is switched off in this preview. Nothing was ordered.", OUT, "checkout", "index.html")
     write(NOTICE % "This page is not part of the preview.", OUT, "404.html")
